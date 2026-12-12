@@ -51,7 +51,7 @@ object LastCleanSummary {
     private fun oneLine(raw: String): String = raw
         .replace('\r', ' ')
         .replace('\n', ' ')
-        .replace('=', '：')
+        .replace('=', ':')
         .ifBlank { "none" }
         .take(300)
 }

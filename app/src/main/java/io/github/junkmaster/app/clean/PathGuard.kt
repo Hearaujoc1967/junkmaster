@@ -79,11 +79,11 @@ object PathGuard {
         targetIsDirectory: Boolean = false
     ): Result {
         if (rawPath.isBlank()) {
-            return deny(rawPath, "路径为空", false)
+            return deny(rawPath, "Ruta vacía", false)
         }
         // 拒绝 `..` 逃逸（含编码变体由上层规范化，这里做最基础的硬拦截）
         if (rawPath.contains("..")) {
-            return deny(RiskClassifier.normalize(rawPath), "路径包含 .. 逃逸", false)
+            return deny(RiskClassifier.normalize(rawPath), "La ruta intenta escapar con ..", false)
         }
 
         // OS 无关的字符串归一化，用于 L3 / 白名单判定（不依赖 Windows 盘符）
@@ -92,7 +92,7 @@ object PathGuard {
         val canonical: String = try {
             File(rawPath).canonicalPath.replace('\\', '/')
         } catch (t: Throwable) {
-            return deny(normalized, "无法归一化路径：${t.javaClass.simpleName}", false)
+            return deny(normalized, "No se pudo normalizar la ruta: ${t.javaClass.simpleName}", false)
         }
 
         // 结构目录保护：原始 / canonical / 解析后三种形态任一命中都拒绝。
@@ -101,7 +101,7 @@ object PathGuard {
                             StorageRoots.isStructuralStorageDir(canonical)
                     )
         ) {
-            return deny(canonical, "共享存储结构目录禁止删除（防误删骨架目录）", true)
+            return deny(canonical, "Prohibido borrar una carpeta estructural del almacenamiento (evita borrados por error)", true)
         }
 
         // 真实路径逃逸检查：无论是否开启 rejectSymlinks 都做，防止链接把目标指向私有数据分区。
@@ -109,20 +109,20 @@ object PathGuard {
         if (real != null) {
             val realNormalized = RiskClassifier.normalize(real)
             if (realNormalized.contains("..")) {
-                return deny(canonical, "路径解析后含 .. 逃逸", false)
+                return deny(canonical, "La ruta resuelta intenta escapar con ..", false)
             }
             if (context.rejectL3 && RiskClassifier.isForbiddenPath(realNormalized)) {
-                return deny(canonical, "符号链接解析后指向 L3 禁止路径", true)
+                return deny(canonical, "El enlace simbólico apunta a una ruta prohibida L3", true)
             }
             if (targetIsDirectory && StorageRoots.isStructuralStorageDir(realNormalized)) {
-                return deny(canonical, "共享存储结构目录禁止删除（解析后）", true)
+                return deny(canonical, "Prohibido borrar una carpeta estructural del almacenamiento (tras resolver)", true)
             }
         }
 
         if (context.rejectSymlinks) {
             // 目标本身是符号链接：一律拒绝（walkFileTree 不跟随链接，但顶层目标必须保守）
             if (context.probe.isSymbolicLink(rawPath)) {
-                return deny(canonical, "拒绝符号链接（目标本身）", false)
+                return deny(canonical, "Se rechaza enlace simbólico (el propio destino)", false)
             }
 
             var parent = try {
@@ -134,14 +134,14 @@ object PathGuard {
                 val dir = parent.toString().replace('\\', '/')
                 if (context.probe.isSymbolicLink(dir)) {
                     if (!StorageRoots.isSystemMountChain(dir) && !isResolvedMountLink(dir, context)) {
-                        return deny(canonical, "路径含非系统符号链接（防逃逸）", false)
+                        return deny(canonical, "La ruta tiene un enlace simbólico ajeno al sistema (evita escapes)", false)
                     }
                     // 系统挂载链也不能被拿来指向私有数据分区
                     val target = context.probe.realPath(dir)
                     if (target != null &&
                         RiskClassifier.isForbiddenPath(RiskClassifier.normalize(target))
                     ) {
-                        return deny(canonical, "系统挂载链指向 L3 禁止路径", true)
+                        return deny(canonical, "El montaje del sistema apunta a una ruta prohibida L3", true)
                     }
                 }
                 parent = parent.parent
@@ -149,17 +149,17 @@ object PathGuard {
         }
 
         if (context.rejectL3 && RiskClassifier.isForbiddenPath(normalized)) {
-            return deny(canonical, "L3 硬编码禁止路径（App 与 UserService 双重校验）", true)
+            return deny(canonical, "Ruta prohibida L3 (doble verificación: app y UserService)", true)
         }
 
         if (context.deniedSubstrings.any { normalized.contains(RiskClassifier.normalize(it)) }) {
-            return deny(canonical, "命中用户白名单（deny 优先于 allow）", false)
+            return deny(canonical, "Está en tu lista blanca (no se borra)", false)
         }
 
         return Result(
             allowed = true,
             canonicalPath = canonical,
-            reason = "允许删除",
+            reason = "Se permite borrar",
             blockedByL3 = false
         )
     }

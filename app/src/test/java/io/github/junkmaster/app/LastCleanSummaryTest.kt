@@ -22,8 +22,8 @@ class LastCleanSummaryTest {
         capacityBefore = 100L,
         capacityAfter = 100L,
         guardRejectedCount = 1,
-        guardRejectReasons = listOf("共享存储结构目录禁止删除（防误删骨架目录）"),
-        failedReasons = listOf("目录不可列举（受保护或无权限），已跳过")
+        guardRejectReasons = listOf("Prohibido borrar una carpeta estructural del almacenamiento (evita borrados por error)"),
+        failedReasons = listOf("no se puede listar la carpeta (protegida o sin permiso), omitido")
     )
 
     @Test
@@ -42,8 +42,8 @@ class LastCleanSummaryTest {
     @Test
     fun reasonsAreIncludedSoReportCanSelfDiagnose() {
         val text = LastCleanSummary.render(report(), 1L)
-        assertTrue(text.contains("结构目录"))
-        assertTrue(text.contains("目录不可列举"))
+        assertTrue(text.contains("carpeta estructural"))
+        assertTrue(text.contains("no se puede listar la carpeta"))
     }
 
     @Test
@@ -76,14 +76,14 @@ class LastCleanSummaryTest {
             capacityBefore = 100L,
             capacityAfter = 100L,
             skippedCount = 8,
-            skippedReasons = listOf("目录已非空，已跳过（防误删）"),
+            skippedReasons = listOf("la carpeta no está vacía, omitido (evita borrados por error)"),
             emptyDirDeletedCount = 67
         )
         val text = LastCleanSummary.render(r, 1793884430624L)
         assertTrue(text.contains("skipped=8"))
         assertTrue(text.contains("empty_dirs_deleted=67"))
         assertTrue(text.contains("only_empty_dirs=true"))
-        assertTrue(text.contains("目录已非空"))
+        assertTrue(text.contains("la carpeta no está vacía"))
         assertFalse(text.contains("/sdcard"))
         assertFalse(text.contains("com."))
     }

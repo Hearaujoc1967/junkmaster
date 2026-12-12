@@ -14,17 +14,17 @@ class BridgeFileDeleter(private val gateway: ShizukuGateway) : FileDeleter {
 
     override fun delete(path: String, isDirectory: Boolean): DeleteOutcome {
         val result = gateway.withBridge(
-            ShellResult(false, "Shizuku 未就绪（fail-closed）")
+            ShellResult(false, "Shizuku no está listo (fail-closed)")
         ) { bridge ->
             bridge.deletePaths(listOf(path))
         }
         if (result.ok) return DeleteOutcome(true, result.message)
         val m = result.message
-        val safeSkip = m.contains("复核拒绝") ||
-                m.contains("符号链接") ||
+        val safeSkip = m.contains("Revisión rechazada") ||
+                m.contains("enlace simbólico") ||
                 m.contains("SKIP") ||
-                m.contains("已跳过") ||
-                m.contains("防误删")
+                m.contains("omitido") ||
+                m.contains("evita borrados por error")
         return DeleteOutcome(false, m, safeSkip = safeSkip)
     }
 }

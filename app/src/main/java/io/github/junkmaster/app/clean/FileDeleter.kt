@@ -40,10 +40,10 @@ class NioFileDeleter : FileDeleter {
         return try {
             val target = Paths.get(path)
             if (Files.isSymbolicLink(target)) {
-                return DeleteOutcome(false, "拒绝符号链接（目标本身）", safeSkip = true)
+                return DeleteOutcome(false, "Se rechaza enlace simbólico (el propio destino)", safeSkip = true)
             }
             if (!Files.exists(target)) {
-                return DeleteOutcome(true, "已不存在，视为成功")
+                return DeleteOutcome(true, "Ya no existe, se da por hecho")
             }
             if (isDirectory || Files.isDirectory(target)) {
                 val children = try {
@@ -52,23 +52,23 @@ class NioFileDeleter : FileDeleter {
                     null
                 }
                 if (children == null) {
-                    return DeleteOutcome(false, "目录不可列举（受保护或无权限），已跳过", safeSkip = true)
+                    return DeleteOutcome(false, "no se puede listar la carpeta (protegida o sin permiso), omitido", safeSkip = true)
                 }
                 if (children.isNotEmpty()) {
-                    return DeleteOutcome(false, "目录已非空，已跳过（防误删）", safeSkip = true)
+                    return DeleteOutcome(false, "la carpeta no está vacía, omitido (evita borrados por error)", safeSkip = true)
                 }
                 // 确认真空目录：直接删除目录本身，不递归、不触碰任何子项。
                 Files.deleteIfExists(target)
             } else {
                 Files.deleteIfExists(target)
             }
-            DeleteOutcome(true, "已删除")
+            DeleteOutcome(true, "Borrado")
         } catch (t: Throwable) {
             if (t is NoSuchFileException) {
-                return DeleteOutcome(true, "已不存在，视为成功")
+                return DeleteOutcome(true, "Ya no existe, se da por hecho")
             }
             // 真正的 IO / 权限异常：硬失败，由连续失败策略判断是否需要 fail-closed
-            DeleteOutcome(false, "删除失败：${t.javaClass.simpleName}")
+            DeleteOutcome(false, "Error al borrar: ${t.javaClass.simpleName}")
         }
     }
 }

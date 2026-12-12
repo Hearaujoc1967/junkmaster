@@ -84,7 +84,7 @@ class CleanExecutorTest {
         assertEquals(FailurePolicy.MAX_CONSECUTIVE_FAILURES, r.failedCount)
         assertEquals(0, r.deletedCount)
         assertTrue(r.stoppedEarly)
-        assertTrue(r.stopReason.contains("连续"))
+        assertTrue(r.stopReason.contains("seguidos"))
     }
 
     @Test
@@ -94,7 +94,7 @@ class CleanExecutorTest {
         val r = CleanExecutor(FakeDeleter(fail)).execute(items)
         assertEquals(8, r.deletedCount)
         assertEquals(4, r.failedCount)
-        assertFalse("失败被成功打断，不应触发连续失败中止", r.stoppedEarly)
+        assertFalse("失败被成功打断，不应触发seguidos失败中止", r.stoppedEarly)
     }
 
     @Test
@@ -119,7 +119,7 @@ class CleanExecutorTest {
         val deleter = FakeDeleter()
         val r = CleanExecutor(deleter).execute(listOf(tampered))
         assertEquals(0, r.deletedCount)
-        assertFalse("复核拒绝不应中止整批", r.stoppedEarly)
+        assertFalse("Revisión rechazada不应中止整批", r.stoppedEarly)
         assertEquals(1, r.guardRejectedCount)
         assertTrue(r.guardRejectReasons.any { it.contains("L3") })
         assertTrue(deleter.deleted.isEmpty())
@@ -164,7 +164,7 @@ class CleanExecutorTest {
         assertEquals(1, r.deletedCount)
         assertEquals(1, r.guardRejectedCount)
         assertFalse(r.stoppedEarly)
-        assertTrue(r.guardRejectReasons.any { it.contains("结构目录") })
+        assertTrue(r.guardRejectReasons.any { it.contains("carpeta estructural") })
         assertEquals(listOf(normal.path), deleter.deleted)
     }
 
@@ -211,7 +211,7 @@ class CleanExecutorTest {
         val deleted = mutableListOf<String>()
         override fun delete(path: String, isDirectory: Boolean): DeleteOutcome =
             if (path in skipOn) {
-                DeleteOutcome(false, "目录已非空，已跳过（防误删）", safeSkip = true)
+                DeleteOutcome(false, "la carpeta no está vacía, omitido (evita borrados por error)", safeSkip = true)
             } else {
                 deleted += path
                 DeleteOutcome(true, "ok")
@@ -232,7 +232,7 @@ class CleanExecutorTest {
         assertEquals(0, r.failedCount)
         assertFalse("安全跳过不得中止整批", r.stoppedEarly)
         assertEquals("", r.stopReason)
-        assertTrue(r.skippedReasons.any { it.contains("非空") })
+        assertTrue(r.skippedReasons.any { it.contains("no está vacía") })
         assertTrue("跳过项的原因不能混进失败原因", r.failedReasons.isEmpty())
         assertEquals(18, deleter.deleted.size)
     }
@@ -244,16 +244,16 @@ class CleanExecutorTest {
         val skip = setOf(items[4].path, items[5].path, items[6].path)
         val deleter = object : FileDeleter {
             override fun delete(path: String, isDirectory: Boolean): DeleteOutcome = when {
-                path in hardFail -> DeleteOutcome(false, "删除失败：AccessDeniedException")
-                path in skip -> DeleteOutcome(false, "目录已非空，已跳过（防误删）", safeSkip = true)
-                else -> DeleteOutcome(false, "删除失败：AccessDeniedException")
+                path in hardFail -> DeleteOutcome(false, "Error al borrar: AccessDeniedException")
+                path in skip -> DeleteOutcome(false, "la carpeta no está vacía, omitido (evita borrados por error)", safeSkip = true)
+                else -> DeleteOutcome(false, "Error al borrar: AccessDeniedException")
             }
         }
         val r = CleanExecutor(deleter).execute(items)
-        assertTrue("连续 5 次硬失败仍必须 fail-closed 中止", r.stoppedEarly)
+        assertTrue("seguidos 5 次硬失败仍必须 fail-closed 中止", r.stoppedEarly)
         assertEquals(5, r.failedCount)
         assertEquals(3, r.skippedCount)
-        assertTrue(r.stopReason.contains("连续"))
+        assertTrue(r.stopReason.contains("seguidos"))
     }
 
     @Test

@@ -40,7 +40,7 @@ class CleanerUserService : CleanerServiceStub() {
         }
         return ShellResult(
             ok = true,
-            message = "UserService 已就绪（shell 进程）",
+            message = "UserService listo (proceso shell)",
             rawOutput = raw
         )
     }
@@ -96,7 +96,7 @@ class CleanerUserService : CleanerServiceStub() {
     /** NIO 进程内直删；双重校验的 UserService 侧。失败即停并如实报告。 */
     override fun deletePaths(paths: List<String>): ShellResult {
         if (destroyed) {
-            return ShellResult(false, "UserService 已 destroy，拒绝删除")
+            return ShellResult(false, "UserService destruido, no se borra")
         }
         var deleted = 0
         var freed = 0L
@@ -163,7 +163,7 @@ class CleanerUserService : CleanerServiceStub() {
                 // 真正的 IO / 权限异常：硬失败，立即中止并如实报告
                 return ShellResult(
                     false,
-                    "NIO 直删失败：${t.javaClass.simpleName}",
+                    "Falló el borrado directo NIO: ${t.javaClass.simpleName}",
                     deleted,
                     freed,
                     log.toString()
@@ -175,13 +175,13 @@ class CleanerUserService : CleanerServiceStub() {
         if (deleted == 0 && skipped > 0) {
             return ShellResult(
                 false,
-                "安全跳过：$skipped 项（防误删 / 受保护目录）",
+                "Omitido por seguridad: $skipped elementos (evita borrados por error / carpetas protegidas)",
                 0,
                 0L,
                 log.toString()
             )
         }
-        return ShellResult(true, "删除完成", deleted, freed, log.toString())
+        return ShellResult(true, "Borrado terminado", deleted, freed, log.toString())
     }
 
     /**
@@ -225,11 +225,11 @@ class CleanerUserService : CleanerServiceStub() {
             )
             method.isAccessible = true
             method.invoke(ipm, packageName, null)
-            raw.append("deleteApplicationCacheFiles 已发出（结果需真机实测确认）")
-            ShellResult(true, "已尝试 Binder 清缓存", rawOutput = raw.toString())
+            raw.append("deleteApplicationCacheFiles enviado (verificar en el teléfono)")
+            ShellResult(true, "Se intentó limpiar la caché por Binder", rawOutput = raw.toString())
         } catch (t: Throwable) {
-            raw.append("隐藏 API 不可用：").append(t.javaClass.simpleName)
-            ShellResult(false, "隐藏 API 不可用，如实报告（回退 NIO）", rawOutput = raw.toString())
+            raw.append("API oculta no disponible: ").append(t.javaClass.simpleName)
+            ShellResult(false, "API oculta no disponible (se usa NIO)", rawOutput = raw.toString())
         }
     }
 

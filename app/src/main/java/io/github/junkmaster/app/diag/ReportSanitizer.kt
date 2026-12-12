@@ -14,7 +14,7 @@ package io.github.junkmaster.app.diag
 object ReportSanitizer {
 
     /** 日志里安全跳过项的固定前缀（由 CleanExecutor 写入，代码生成、不含路径）。 */
-    const val SAFE_SKIP_PREFIX: String = "安全跳过："
+    const val SAFE_SKIP_PREFIX: String = "Omitido por seguridad: "
 
     /** 清理日志聚合结果：只含计数与代码生成的 reason，不含任何 path。 */
     data class JournalSummary(
@@ -54,7 +54,7 @@ object ReportSanitizer {
         val cleaned = controlChars.replace(raw, "")
         val sanitized = cleaned.lines().joinToString("\n") { sanitizeLine(it) }
         return if (sanitized.length > limit) {
-            sanitized.take(limit) + "\n…(已截断)"
+            sanitized.take(limit) + "\n…(truncado)"
         } else {
             sanitized
         }

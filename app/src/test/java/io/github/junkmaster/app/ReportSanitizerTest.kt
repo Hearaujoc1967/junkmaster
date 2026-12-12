@@ -53,7 +53,7 @@ class ReportSanitizerTest {
         val out = ReportSanitizer.sanitize(raw, 20)
         assertFalse(out.contains('\u0000'))
         assertTrue(out.startsWith("abcdef"))
-        assertTrue(out.endsWith("…(已截断)"))
+        assertTrue(out.endsWith("…(truncado)"))
     }
 
     @Test
@@ -86,15 +86,15 @@ class ReportSanitizerTest {
     fun `aggregate journal exposes failure reasons without any path`() {
         // 老板第三轮反馈：光有 failed=1 无法定位，报告必须能自证失败原因
         val lines = sequenceOf(
-            "{\"ts\":1000,\"path\":\"/sdcard/Android/data/com.secret/cache/a.tmp\",\"rule\":\"l1.empty_dir\",\"ok\":false,\"reason\":\"复核拒绝：共享存储结构目录禁止删除\"}",
-            "{\"ts\":2000,\"path\":\"/sdcard/Download/private.tmp\",\"rule\":\"l1.temp_file\",\"ok\":false,\"reason\":\"删除失败：AccessDeniedException\"}",
-            "{\"ts\":3000,\"path\":\"/sdcard/Download/private2.tmp\",\"rule\":\"l1.temp_file\",\"ok\":false,\"reason\":\"删除失败：AccessDeniedException\"}"
+            "{\"ts\":1000,\"path\":\"/sdcard/Android/data/com.secret/cache/a.tmp\",\"rule\":\"l1.empty_dir\",\"ok\":false,\"reason\":\"Revisión rechazada: Prohibido borrar una carpeta estructural del almacenamiento\"}",
+            "{\"ts\":2000,\"path\":\"/sdcard/Download/private.tmp\",\"rule\":\"l1.temp_file\",\"ok\":false,\"reason\":\"Error al borrar: AccessDeniedException\"}",
+            "{\"ts\":3000,\"path\":\"/sdcard/Download/private2.tmp\",\"rule\":\"l1.temp_file\",\"ok\":false,\"reason\":\"Error al borrar: AccessDeniedException\"}"
         )
         val s = ReportSanitizer.aggregateJournal(lines)
         assertEquals(3, s.failedCount)
-        assertEquals(2, s.failedReasonCounts["删除失败：AccessDeniedException"])
-        assertEquals(1, s.failedReasonCounts["复核拒绝：共享存储结构目录禁止删除"])
-        assertEquals("删除失败：AccessDeniedException", s.lastReason)
+        assertEquals(2, s.failedReasonCounts["Error al borrar: AccessDeniedException"])
+        assertEquals(1, s.failedReasonCounts["Revisión rechazada: Prohibido borrar una carpeta estructural del almacenamiento"])
+        assertEquals("Error al borrar: AccessDeniedException", s.lastReason)
         assertEquals("l1.temp_file", s.lastRule)
         assertEquals(false, s.lastOk)
         assertFalse(s.toString().contains("secret"))
@@ -104,20 +104,20 @@ class ReportSanitizerTest {
     @Test
     fun `reason lines survive sanitize as plain text`() {
         val out = ReportSanitizer.sanitize(
-            "fail_reasons=删除失败：AccessDeniedException x2 | 复核拒绝：共享存储结构目录禁止删除 x1",
+            "fail_reasons=Error al borrar: AccessDeniedException x2 | Revisión rechazada: Prohibido borrar una carpeta estructural del almacenamiento x1",
             1024
         )
         assertTrue(out.contains("AccessDeniedException"))
-        assertTrue(out.contains("结构目录"))
+        assertTrue(out.contains("carpeta estructural"))
     }
 
     @Test
     fun `safe skips are separated from hard failures`() {
         // 第四轮真机：旧报告把 8 次「目录已非空，已跳过」显示成 failed=8
         val lines = sequenceOf(
-            "{\"ts\":1000,\"path\":\"/sdcard/Download/a.tmp\",\"rule\":\"l1.empty_dir\",\"ok\":false,\"reason\":\"安全跳过：目录已非空，已跳过（防误删）\"}",
-            "{\"ts\":2000,\"path\":\"/sdcard/Download/b.tmp\",\"rule\":\"l1.empty_dir\",\"ok\":false,\"reason\":\"安全跳过：目录已非空，已跳过（防误删）\"}",
-            "{\"ts\":3000,\"path\":\"/sdcard/Download/c.tmp\",\"rule\":\"l1.temp_file\",\"ok\":false,\"reason\":\"删除失败：AccessDeniedException\"}",
+            "{\"ts\":1000,\"path\":\"/sdcard/Download/a.tmp\",\"rule\":\"l1.empty_dir\",\"ok\":false,\"reason\":\"Omitido por seguridad: la carpeta no está vacía, omitido (evita borrados por error)\"}",
+            "{\"ts\":2000,\"path\":\"/sdcard/Download/b.tmp\",\"rule\":\"l1.empty_dir\",\"ok\":false,\"reason\":\"Omitido por seguridad: la carpeta no está vacía, omitido (evita borrados por error)\"}",
+            "{\"ts\":3000,\"path\":\"/sdcard/Download/c.tmp\",\"rule\":\"l1.temp_file\",\"ok\":false,\"reason\":\"Error al borrar: AccessDeniedException\"}",
             "{\"ts\":4000,\"path\":\"/sdcard/Download/d.tmp\",\"rule\":\"l1.temp_file\",\"ok\":true}"
         )
         val s = ReportSanitizer.aggregateJournal(lines)
@@ -125,8 +125,8 @@ class ReportSanitizerTest {
         assertEquals(1, s.successCount)
         assertEquals(2, s.skippedCount)
         assertEquals(1, s.failedCount)
-        assertEquals(1, s.failedReasonCounts["删除失败：AccessDeniedException"])
-        assertEquals(2, s.skippedReasonCounts["安全跳过：目录已非空，已跳过（防误删）"])
+        assertEquals(1, s.failedReasonCounts["Error al borrar: AccessDeniedException"])
+        assertEquals(2, s.skippedReasonCounts["Omitido por seguridad: la carpeta no está vacía, omitido (evita borrados por error)"])
         assertFalse(s.toString().contains("a.tmp"))
     }
 }

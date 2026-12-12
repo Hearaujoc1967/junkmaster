@@ -132,7 +132,7 @@ class CleanExecutor(
             for (item in batch) {
                 if (isCancelled()) {
                     stopped = true
-                    stopReason = "已取消 / Shizuku 掉线（fail-closed）"
+                    stopReason = "Cancelado / Shizuku desconectado (fail-closed)"
                     break
                 }
 
@@ -150,7 +150,7 @@ class CleanExecutor(
                             ruleId = item.ruleId,
                             batchIndex = batchIndex,
                             success = false,
-                            reason = "安全跳过：复核拒绝：${guard.reason}"
+                            reason = "Omitido por seguridad: Revisión rechazada: ${guard.reason}"
                         )
                     )
                     onProgress(
@@ -168,7 +168,7 @@ class CleanExecutor(
                 val outcome = deleter.delete(item.path, isDir)
                 val journalReason = when {
                     outcome.success -> outcome.message
-                    outcome.safeSkip -> "安全跳过：${outcome.message}"
+                    outcome.safeSkip -> "Omitido por seguridad: ${outcome.message}"
                     else -> outcome.message
                 }
                 journal?.append(
@@ -201,7 +201,7 @@ class CleanExecutor(
                         consecutiveFailures++
                         if (consecutiveFailures >= FailurePolicy.MAX_CONSECUTIVE_FAILURES) {
                             stopped = true
-                            stopReason = "连续 $consecutiveFailures 项删除执行失败，疑似权限或存储异常，已中止（fail-closed）"
+                            stopReason = "$consecutiveFailures borrados fallidos seguidos: posible problema de permisos o almacenamiento, detenido (fail-closed)"
                         }
                     }
                 }

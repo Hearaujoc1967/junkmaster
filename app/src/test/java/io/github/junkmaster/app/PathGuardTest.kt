@@ -105,7 +105,7 @@ class PathGuardTest {
         val ctx = PathGuard.Context(deniedSubstrings = setOf("/keep.tmp"))
         val r = PathGuard.verify("/sdcard/Android/data/com.example/cache/keep.tmp", ctx)
         assertFalse(r.allowed)
-        assertTrue(r.reason.contains("白名单"))
+        assertTrue(r.reason.contains("lista blanca"))
     }
 
     @Test
@@ -155,7 +155,7 @@ class PathGuardTest {
         val ctx = androidMountChain(links = setOf("/sdcard/Download/alias"))
         val r = PathGuard.verify("/sdcard/Download/alias/foo.tmp", ctx)
         assertFalse(r.allowed)
-        assertTrue(r.reason, r.reason.contains("非系统符号链接"))
+        assertTrue(r.reason, r.reason.contains("enlace simbólico ajeno al sistema"))
     }
 
     @Test
@@ -163,7 +163,7 @@ class PathGuardTest {
         val ctx = androidMountChain(links = setOf("/sdcard/Download/fake.tmp"))
         val r = PathGuard.verify("/sdcard/Download/fake.tmp", ctx)
         assertFalse(r.allowed)
-        assertTrue(r.reason, r.reason.contains("目标本身"))
+        assertTrue(r.reason, r.reason.contains("el propio destino"))
     }
 
     @Test
@@ -213,7 +213,7 @@ class PathGuardTest {
         val ctx = androidMountChain().copy(deniedSubstrings = setOf("/keep.tmp"))
         val r = PathGuard.verify("/sdcard/Download/keep.tmp", ctx)
         assertFalse(r.allowed)
-        assertTrue(r.reason.contains("白名单"))
+        assertTrue(r.reason.contains("lista blanca"))
     }
 
     // ---------- StorageRoots 白名单边界 ----------
@@ -250,7 +250,7 @@ class PathGuardTest {
         for (p in cases) {
             val r = PathGuard.verify(p, ctx, targetIsDirectory = true)
             assertFalse("$p -> ${r.reason}", r.allowed)
-            assertTrue("$p -> ${r.reason}", r.reason.contains("结构目录"))
+            assertTrue("$p -> ${r.reason}", r.reason.contains("carpeta estructural"))
         }
     }
 
@@ -302,6 +302,6 @@ class PathGuardTest {
         )
         val r = PathGuard.verify("/sdcard/Download/alias/foo.tmp", ctx)
         assertFalse(r.allowed)
-        assertTrue(r.reason, r.reason.contains("非系统符号链接"))
+        assertTrue(r.reason, r.reason.contains("enlace simbólico ajeno al sistema"))
     }
 }
