@@ -141,11 +141,11 @@ class ShizukuGateway(
         try {
             if (Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED) {
                 // 已授权（常见于用户在 Shizuku Manager 里提前授权过）：refreshStatus 会自动补绑定
-                BindTrace.record("requestPermission", true, "already granted，转为自动绑定")
+                BindTrace.record("requestPermission", true, "already granted, pasa a vinculación automática")
                 refreshStatus()
                 return
             }
-            BindTrace.record("requestPermission", true, "已发起授权请求")
+            BindTrace.record("requestPermission", true, "solicitud de permiso enviada")
             Shizuku.requestPermission(REQUEST_CODE)
         } catch (t: Throwable) {
             BindTrace.record("requestPermission", false, t.describe())
@@ -156,12 +156,12 @@ class ShizukuGateway(
 
     fun onPermissionResult(granted: Boolean) {
         if (!granted) {
-            BindTrace.record("onPermissionResult", false, "用户拒绝授权")
+            BindTrace.record("onPermissionResult", false, "el usuario denegó el permiso")
             machine.onPermissionDenied()
             _status.value = ShizukuStatus.DENIED
         } else {
             // 只到 NOT_RUNNING，READY 等 onServiceConnected + probe 成功后由 refreshStatus 给出
-            BindTrace.record("onPermissionResult", true, "授权成功，开始绑定 UserService")
+            BindTrace.record("onPermissionResult", true, "permiso concedido, iniciando UserService")
             machine.onPermissionGranted()
             _status.value = machine.status
             bind()
@@ -174,40 +174,40 @@ class ShizukuGateway(
     fun bind(): BindResult {
         if (bridge != null && isBridgeAlive()) {
             refreshStatus()
-            return publish(BindResult(true, "深度服务已连接"))
+            return publish(BindResult(true, "Servicio profundo conectado"))
         }
         if (bindInFlight) {
             val waited = System.currentTimeMillis() - bindStartedAt
             if (waited < BIND_TIMEOUT_MS) {
-                BindTrace.record("bind.skip", false, "绑定进行中，已等待 ${waited}ms")
+                BindTrace.record("bind.skip", false, "vinculación en curso, esperando hace ${waited}ms")
                 return publish(
-                    BindResult(false, "绑定请求进行中（已等待 " + (waited / 1000) + " 秒），请稍候")
+                    BindResult(false, "Vinculación en curso (esperando hace " + (waited / 1000) + " s), espere")
                 )
             }
             // 超时自愈：清掉卡死的在途标志，继续走下面的重新绑定
             BindTrace.record(
                 "bind.timeout",
                 false,
-                "超过 " + BIND_TIMEOUT_MS + "ms 未收到 onServiceConnected，复位后重试"
+                "Más de " + BIND_TIMEOUT_MS + "ms sin recibir onServiceConnected; se reinicia y reintenta"
             )
             bindInFlight = false
             bindStartedAt = 0L
         }
         return try {
             if (!Shizuku.pingBinder()) {
-                BindTrace.record("pingBinder", false, "Shizuku 服务未运行")
+                BindTrace.record("pingBinder", false, "el servicio Shizuku no está iniciado")
                 bindInFlight = false
                 bindStartedAt = 0L
                 machine.transition(ShizukuStatus.NOT_RUNNING)
                 _status.value = ShizukuStatus.NOT_RUNNING
-                return publish(BindResult.fail("Shizuku 服务未运行：请先在 Shizuku 里启动服务"))
+                return publish(BindResult.fail("Servicio Shizuku no iniciado: inícielo primero en Shizuku"))
             }
             if (Shizuku.checkSelfPermission() != PackageManager.PERMISSION_GRANTED) {
-                BindTrace.record("checkSelfPermission", false, "尚未授权")
+                BindTrace.record("checkSelfPermission", false, "permiso aún no concedido")
                 bindInFlight = false
                 bindStartedAt = 0L
                 refreshStatus()
-                return publish(BindResult.fail("尚未授权 Shizuku 权限：请先点「请求 Shizuku 权限」"))
+                return publish(BindResult.fail("Falta el permiso de Shizuku: solicítelo primero en la app"))
             }
             val conn = object : ServiceConnection {
                 override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
@@ -235,7 +235,7 @@ class ShizukuGateway(
                     }
                     val svc = CleanerServiceStub.asInterface(service)
                     if (svc == null) {
-                        BindTrace.record("asInterface", false, "接口转换失败")
+                        BindTrace.record("asInterface", false, "falló la conversión de la interfaz")
                         onLost()
                         return
                     }
@@ -258,7 +258,7 @@ class ShizukuGateway(
                 }
 
                 override fun onServiceDisconnected(name: ComponentName?) {
-                    BindTrace.record("onServiceDisconnected", false, "UserService 断开")
+                    BindTrace.record("onServiceDisconnected", false, "UserService desconectado")
                     bindInFlight = false
                     bindStartedAt = 0L
                     onLost()
@@ -269,7 +269,7 @@ class ShizukuGateway(
             bindStartedAt = System.currentTimeMillis()
             BindTrace.record("bindUserService", true, argsSummary())
             Shizuku.bindUserService(userServiceArgs, conn)
-            publish(BindResult(true, "已发起绑定，等待 UserService 连接"))
+            publish(BindResult(true, "Vinculación iniciada, esperando la conexión de UserService"))
         } catch (t: Throwable) {
             bindInFlight = false
             bindStartedAt = 0L
@@ -278,7 +278,7 @@ class ShizukuGateway(
             machine.transition(ShizukuStatus.NOT_RUNNING)
             _status.value = ShizukuStatus.NOT_RUNNING
             publish(
-                BindResult.fail("绑定请求被拒绝：" + t.javaClass.simpleName +
+                BindResult.fail("Solicitud de vinculación rechazada: " + t.javaClass.simpleName +
                         (t.message?.take(80)?.let { "（$it）" } ?: ""))
             )
         }
@@ -302,7 +302,7 @@ class ShizukuGateway(
         bindStartedAt = 0L
         machine.reset()
         _status.value = ShizukuStatus.NOT_INSTALLED
-        BindTrace.record("forceRebind", true, "已解绑并清空本地引用，准备重新绑定")
+        BindTrace.record("forceRebind", true, "desvinculado y referencias locales limpiadas, listo para volver a vincular")
         return bind()
     }
 
@@ -333,7 +333,7 @@ class ShizukuGateway(
         bindStartedAt = 0L
         machine.reset()
         _status.value = ShizukuStatus.NOT_RUNNING
-        BindTrace.record("unbind", true, "已手动解绑并销毁 UserService")
+        BindTrace.record("unbind", true, "UserService desvinculado y destruido manualmente")
     }
 
     /** 深度操作唯一入口：非 READY 或 binder 不存活 → 立即拒绝（fail-closed）。 */
@@ -357,7 +357,7 @@ class ShizukuGateway(
      *  成功 → 用（按实际释放量，绝不谎报）；被拒 → NIO 直删 cache/code_cache；再失败仅报告原因。
      */
     fun trimCachesWithFallback(desiredBytes: Long): TrimResult =
-        withBridge(TrimResult(false, "Shizuku 未就绪（fail-closed）", 0L, "unavailable")) { b ->
+        withBridge(TrimResult(false, "Shizuku no está listo (fail-closed)", 0L, "unavailable")) { b ->
             val primary = b.trimCaches(desiredBytes)
             if (primary.ok) {
                 primary
