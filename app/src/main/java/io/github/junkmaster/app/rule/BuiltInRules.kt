@@ -13,11 +13,11 @@ object BuiltInRules {
     // ---- L1 安全 ----
     val APP_CACHE = CleanRule(
         id = "l1.app_cache",
-        title = "应用外部 cache",
+        title = "Caché externa de apps",
         category = ScanCategory.APP_CACHE,
         consequenceId = ConsequenceCatalog.APP_CACHE,
         matcher = PathMatcher(allSubstrings = setOf("/android/data/"), anySegments = setOf("cache")),
-        description = "/sdcard/Android/data/<pkg>/cache 下的可再生成缓存"
+        description = "Caché regenerable en /sdcard/Android/data/<pkg>/cache"
     )
 
     val CODE_CACHE = CleanRule(
@@ -26,12 +26,12 @@ object BuiltInRules {
         category = ScanCategory.CODE_CACHE,
         consequenceId = ConsequenceCatalog.CODE_CACHE,
         matcher = PathMatcher(allSubstrings = setOf("/android/data/"), anySegments = setOf("code_cache")),
-        description = "/sdcard/Android/data/<pkg>/code_cache 运行时优化缓存"
+        description = "Caché de optimización en /sdcard/Android/data/<pkg>/code_cache"
     )
 
     val TEMP_FILE = CleanRule(
         id = "l1.temp_file",
-        title = ".tmp 临时文件",
+        title = "Archivos temporales .tmp",
         category = ScanCategory.TEMP_FILE,
         consequenceId = ConsequenceCatalog.TEMP_FILE,
         matcher = PathMatcher(
@@ -40,81 +40,81 @@ object BuiltInRules {
                 ".tmpl", ".dctmp", "~"
             )
         ),
-        description = ".tmp / .temp / .part / .crdownload 临时文件与下载片段"
+        description = "Temporales .tmp / .temp / .part / .crdownload y descargas incompletas"
     )
 
     val THUMBNAIL = CleanRule(
         id = "l1.thumbnail",
-        title = "缩略图",
+        title = "Miniaturas",
         category = ScanCategory.THUMBNAIL,
         consequenceId = ConsequenceCatalog.THUMBNAIL,
         matcher = PathMatcher(anySegments = setOf(".thumbnails", "thumbnails")),
-        description = ".thumbnails 缩略图缓存目录"
+        description = "Carpetas de miniaturas .thumbnails"
     )
 
     val EMPTY_DIR = CleanRule(
         id = "l1.empty_dir",
-        title = "空目录",
+        title = "Carpetas vacías",
         category = ScanCategory.EMPTY_DIR,
         consequenceId = ConsequenceCatalog.EMPTY_DIR,
         matcher = PathMatcher.MATCH_NONE,
-        description = "经 EmptyDirFinder 判定为空的目录（删除前逐项复核仍为空）"
+        description = "Carpetas vacías según EmptyDirFinder (se revisan antes de borrar)"
     )
 
     val CRASH_LOG = CleanRule(
         id = "l1.crash_log",
-        title = "崩溃 / ANR 日志",
+        title = "Registros de fallos / ANR",
         category = ScanCategory.CRASH_LOG,
         consequenceId = ConsequenceCatalog.CRASH_LOG,
         matcher = PathMatcher(anySegments = setOf("anr", "tombstones", "traces")),
-        description = "ANR traces / tombstones 崩溃诊断日志"
+        description = "Diagnósticos ANR traces / tombstones"
     )
 
     // ---- L2 需确认 ----
     val SYSTEM_LOG = CleanRule(
         id = "l2.system_log",
-        title = "系统日志",
+        title = "Registros del sistema",
         category = ScanCategory.SYSTEM_LOG,
         consequenceId = ConsequenceCatalog.SYSTEM_LOG,
         matcher = PathMatcher(anySegments = setOf("log", "logs")),
-        description = "系统 / 应用运行日志（逐项确认）"
+        description = "Registros del sistema y apps (confirmar uno por uno)"
     )
 
     val CORPSE = CleanRule(
         id = "l2.corpse",
-        title = "卸载残留",
+        title = "Restos de apps desinstaladas",
         category = ScanCategory.CORPSE,
         consequenceId = ConsequenceCatalog.CORPSE,
         matcher = PathMatcher.MATCH_NONE,
-        description = "包未安装 + mtime > 30 天 + 已知残留名 + 删除前重查"
+        description = "App no instalada + más de 30 días + resto conocido + revisión antes de borrar"
     )
 
     val CHAT_CACHE = CleanRule(
         id = "l2.chat_cache",
-        title = "聊天附件缓存",
+        title = "Adjuntos de chat en caché",
         category = ScanCategory.CHAT_CACHE,
         consequenceId = ConsequenceCatalog.CHAT_CACHE,
         matcher = PathMatcher(allSubstrings = setOf("/android/media/")),
-        description = "聊天应用 /Android/media 下的图片 / 语音 / 附件缓存（逐项确认）"
+        description = "Imágenes, voz y adjuntos en Android/media de apps de chat (confirmar uno por uno)"
     )
 
     // ---- 仅报告（恒不删） ----
     val DOWNLOAD_LARGE = CleanRule(
         id = "report.download_large",
-        title = "Download 大文件",
+        title = "Archivos grandes en Download",
         category = ScanCategory.DOWNLOAD_LARGE,
         consequenceId = ConsequenceCatalog.DOWNLOAD_LARGE,
         matcher = PathMatcher(anySegments = setOf("download", "downloads")),
-        description = "Download 目录中的大文件，仅报告大小与路径"
+        description = "Archivos grandes en Download: solo informa tamaño y ruta"
     )
 
     val OLD_APK = CleanRule(
         id = "report.old_apk",
-        title = "旧 APK",
+        title = "APK antiguos",
         category = ScanCategory.OLD_APK,
         consequenceId = ConsequenceCatalog.OLD_APK,
         matcher = PathMatcher(suffixes = setOf(".apk", ".apks", ".xapk")),
-        description = "旧安装包，仅报告不删"
+        description = "Instaladores antiguos: solo se informan, no se borran"
     )
 
     /**
@@ -124,30 +124,30 @@ object BuiltInRules {
      */
     val LARGE_OLD = CleanRule(
         id = "report.large_old",
-        title = "超过 30 天的大文件",
+        title = "Archivos grandes de más de 30 días",
         category = ScanCategory.LARGE_FILE_OLD,
         consequenceId = ConsequenceCatalog.LARGE_OLD,
         matcher = PathMatcher.MATCH_NONE,
-        description = "体积 >= 50 MB 且最后修改超过 30 天的文件，仅索引不删"
+        description = "Archivos >= 50 MB sin cambios en 30 días: solo se listan"
     )
 
     // ---- L3 / 兜底 ----
     val L3 = CleanRule(
         id = "l3.protected",
-        title = "L3 受保护路径",
+        title = "Rutas protegidas L3",
         category = ScanCategory.L3_PROTECTED,
         consequenceId = ConsequenceCatalog.L3_FORBIDDEN,
         matcher = PathMatcher.MATCH_NONE,
-        description = "硬编码禁止：/data/data、/system、DCIM/Pictures/Camera、Android/obb、databases、shared_prefs、凭据路径"
+        description = "Prohibido: /data/data, /system, DCIM/Pictures/Camera, Android/obb, databases, shared_prefs, credenciales"
     )
 
     val UNKNOWN = CleanRule(
         id = "fallback.unknown",
-        title = "未分类",
+        title = "Sin clasificar",
         category = ScanCategory.UNKNOWN,
         consequenceId = ConsequenceCatalog.UNKNOWN,
         matcher = PathMatcher.MATCH_NONE,
-        description = "未命中任何已知规则，保守禁止"
+        description = "No coincide con ninguna regla: prohibido por precaución"
     )
 
     val all: List<CleanRule> = listOf(
