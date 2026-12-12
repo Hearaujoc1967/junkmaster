@@ -32,7 +32,7 @@ class DiagnosticsViewModel : ViewModel() {
             val text = try {
                 DiagnosticsReportBuilder(AppServices.applicationContext()).build(_note.value)
             } catch (t: Throwable) {
-                "诊断报告生成失败：" + t.javaClass.simpleName + "\n" + (t.message ?: "")
+                "No se pudo generar el diagnóstico: " + t.javaClass.simpleName + "\n" + (t.message ?: "")
             }
             _report.value = text
             _busy.value = false

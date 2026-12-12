@@ -34,13 +34,13 @@ fun CleanResultScreen(navController: NavController) {
         } else {
             Text(
                 text = stringResource(R.string.clean_result_deleted) + "：" +
-                        report.deletedCount + " 项 / " + formatBytes(report.freedBytes),
+                        report.deletedCount + " elementos / " + formatBytes(report.freedBytes),
                 style = MaterialTheme.typography.titleMedium
             )
             if (report.emptyDirDeletedCount > 0) {
                 Text(
                     text = stringResource(R.string.clean_result_empty_dirs) + "：" +
-                            report.emptyDirDeletedCount + " 个",
+                            report.emptyDirDeletedCount + " carpetas",
                     style = MaterialTheme.typography.bodySmall
                 )
             }

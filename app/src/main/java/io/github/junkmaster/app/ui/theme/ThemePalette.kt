@@ -212,7 +212,7 @@ enum class ThemePalette(
     ),
     SAKURA(
         id = "sakura",
-        label = "Cerezo粉",
+        label = "Cerezo rosa",
         light = PaletteTone(
             primary = Color(0xFFA85273),
             onPrimary = Color(0xFFFFFFFF),

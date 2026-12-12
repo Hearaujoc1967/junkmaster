@@ -196,7 +196,7 @@ fun ScanResultScreen(navController: NavController) {
             0 -> Button(
                 onClick = {
                     if (vm.selectedCount() == 0) {
-                        noticeDialog = "未勾选任何可清理项"
+                        noticeDialog = "No hay nada seleccionado para limpiar"
                     } else {
                         vm.cleanL1()
                     }

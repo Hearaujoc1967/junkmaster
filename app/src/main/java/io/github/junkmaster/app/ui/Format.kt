@@ -19,11 +19,11 @@ fun formatBytes(bytes: Long): String {
 
 /** 时间戳 → 「2026-08-01 21:30」；非法 / 0 返回「未知」（纯 JVM）。 */
 fun formatDateTime(ms: Long): String {
-    if (ms <= 0L) return "未知"
+    if (ms <= 0L) return "Desconocido"
     return try {
         SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.CHINA).format(Date(ms))
     } catch (t: Throwable) {
-        "未知"
+        "Desconocido"
     }
 }
 
@@ -33,8 +33,8 @@ fun formatDateTime(ms: Long): String {
  * 这里只是给人看的粗略量级，不参与任何判定）。
  */
 fun formatAgeDays(days: Int): String = when {
-    days <= 0 -> "今天"
-    days < 30 -> "$days 天前"
-    days < 365 -> "${days / 30} 个月前"
-    else -> "${days / 365} 年前"
+    days <= 0 -> "Hoy"
+    days < 30 -> "hace $days día(s)"
+    days < 365 -> "hace ${days / 30} mes(es)"
+    else -> "hace ${days / 365} año(s)"
 }

@@ -32,13 +32,13 @@ class ShizukuSetupViewModel : ViewModel() {
     fun refresh() {
         AppServices.shizuku.refreshStatus()
         val s = AppServices.shizuku.currentStatus()
-        _message.value = "已刷新：当前状态 " + s.label +
+        _message.value = "Actualizado. Estado actual: " + s.label +
                 (if (s == ShizukuStatus.READY) "" else "（" + AppServices.shizuku.lastBind.value.reason + "）")
     }
 
     fun requestPermission() {
         AppServices.shizuku.requestPermission()
-        _message.value = "已请求 Shizuku 授权，请在系统弹窗中允许"
+        _message.value = "Permiso de Shizuku solicitado: acéptalo en la ventana del sistema"
     }
 
     fun bind() {
@@ -49,17 +49,17 @@ class ShizukuSetupViewModel : ViewModel() {
     /** 强制重绑：清空陈旧连接后重新发起，用于「进程崩过但本地仍认为已连接」。 */
     fun forceRebind() {
         val r = AppServices.shizuku.forceRebind()
-        _message.value = "重新绑定：" + r.reason
+        _message.value = "Nueva vinculación: " + r.reason
     }
 
     fun unbind() {
         AppServices.shizuku.unbind()
-        _message.value = "已解绑深度服务（基础清扫不受影响）"
+        _message.value = "Servicio profundo desvinculado (la limpieza básica sigue igual)"
     }
 
     fun runDiagnose() {
         _diagnose.value = AppServices.shizuku.diagnose()
-        _message.value = "诊断完成，结果见下方"
+        _message.value = "Diagnóstico terminado, mira el resultado abajo"
     }
 
     /** 实测 + 回退：异步执行，原始输出如实回显（不谎报释放量）。 */
