@@ -30,7 +30,7 @@ class EmptyDirFinderTest {
     fun unreadableDirectoryIsNeverTreatedAsEmpty() {
         // listFiles() 返回 null（无权限 / 受保护），不是空目录
         val out = collect(entry("/sdcard/Download/UnreadableFolder", readable = false))
-        assertTrue("不可列举的目录绝不能进入 L1 删除队列", out.isEmpty())
+        assertTrue("una carpeta que no se puede listar nunca entra en la cola L1", out.isEmpty())
     }
 
     @Test
@@ -42,7 +42,7 @@ class EmptyDirFinderTest {
             entry("/sdcard/Android/obb"),
             entry("/sdcard/DCIM")
         )
-        assertTrue("共享存储骨架目录绝不能作为空目录被删", out.isEmpty())
+        assertTrue("las carpetas base del almacenamiento compartido nunca se borran", out.isEmpty())
     }
 
     @Test

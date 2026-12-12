@@ -33,7 +33,7 @@ class ShizukuStateMachineTest {
         assertTrue(m.canDeepClean())
         m.onBinderDead()
         assertEquals(ShizukuStatus.LOST, m.status)
-        assertFalse("掉线后必须立即中止深度操作", m.canDeepClean())
+        assertFalse("al desconectarse se abortan las operaciones profundas", m.canDeepClean())
     }
 
     @Test
@@ -42,7 +42,7 @@ class ShizukuStateMachineTest {
         m.transition(ShizukuStatus.NEED_PERMISSION)
         m.onPermissionGranted()
         assertEquals(ShizukuStatus.NOT_RUNNING, m.status)
-        assertFalse("授权成功不等于 UserService 已连接，不能自称 READY", m.canDeepClean())
+        assertFalse("permiso concedido no es UserService conectado; no es READY", m.canDeepClean())
     }
 
     @Test
@@ -77,7 +77,7 @@ class ShizukuStateMachineTest {
             ShizukuStatus.DENIED,
             ShizukuStatus.PORTER
         ).forEach { status ->
-            assertFalse("$status 不应放行深度操作", status.operational)
+            assertFalse("$status no debe permitir operaciones profundas", status.operational)
         }
         assertTrue(ShizukuStatus.READY.operational)
     }
@@ -110,7 +110,7 @@ class ShizukuStateMachineTest {
         )
         assertEquals(ShizukuStatus.NOT_RUNNING, d.status)
         assertEquals(BindAction.AUTO_BIND, d.action)
-        assertFalse("自动绑定期间仍不得放行深度操作", d.status.operational)
+        assertFalse("durante la vinculación automática no se permiten operaciones profundas", d.status.operational)
     }
 
     @Test
@@ -134,7 +134,7 @@ class ShizukuStateMachineTest {
         val m = ShizukuStateMachine()
         m.onBinderDead()
         m.transition(d.status)
-        assertFalse("恢复期间必须保持 fail-closed", m.canDeepClean())
+        assertFalse("durante la recuperación debe seguir fail-closed", m.canDeepClean())
     }
 
     @Test

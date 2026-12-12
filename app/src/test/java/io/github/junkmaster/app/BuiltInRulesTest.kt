@@ -15,7 +15,7 @@ class BuiltInRulesTest {
     fun allRulesHaveNonBlankConsequenceId() {
         assertTrue(BuiltInRules.all.isNotEmpty())
         BuiltInRules.all.forEach { rule ->
-            assertTrue("规则 ${rule.id} 缺少 consequenceId", rule.consequenceId.isNotBlank())
+            assertTrue("la regla ${rule.id} no tiene consequenceId", rule.consequenceId.isNotBlank())
         }
     }
 
@@ -24,7 +24,7 @@ class BuiltInRulesTest {
         val missing = ConsequenceCatalog.missingFor(
             BuiltInRules.all.map { it.id to it.consequenceId }
         )
-        assertTrue("以下规则缺少后果文案：$missing", missing.isEmpty())
+        assertTrue("reglas sin texto de consecuencias: $missing", missing.isEmpty())
     }
 
     @Test
@@ -51,7 +51,7 @@ class BuiltInRulesTest {
     @Test
     fun reportOnlyRulesNeverDelete() {
         BuiltInRules.all.filter { it.deleteMode == DeleteMode.REPORT_ONLY }.forEach {
-            assertTrue("${it.id} 必须恒为 REPORT_ONLY", !it.deleteMode.canDelete)
+            assertTrue("${it.id} debe ser siempre REPORT_ONLY", !it.deleteMode.canDelete)
         }
     }
 
@@ -63,6 +63,6 @@ class BuiltInRulesTest {
     }
 
     private fun assertFalseDefaultChecked(level: RiskLevel) {
-        assertTrue("$level 默认应全不勾", !level.defaultChecked)
+        assertTrue("$level debe venir sin marcar", !level.defaultChecked)
     }
 }

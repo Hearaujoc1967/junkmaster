@@ -102,15 +102,15 @@ class DualModeTest {
     fun `combine merges guard rejection counts and dedupes reasons`() {
         val base = CleanReport(
             2, 1, 10L, 0, 1, false, "", 100L, 110L,
-            guardRejectedCount = 1, guardRejectReasons = listOf("L3 禁止")
+            guardRejectedCount = 1, guardRejectReasons = listOf("L3 prohibido")
         )
         val deep = CleanReport(
             3, 2, 20L, 0, 1, false, "", 110L, 140L,
-            guardRejectedCount = 1, guardRejectReasons = listOf("L3 禁止", "用户白名单")
+            guardRejectedCount = 1, guardRejectReasons = listOf("L3 prohibido", "Lista blanca del usuario")
         )
         val merged = base.combine(deep)
         assertEquals(2, merged.guardRejectedCount)
-        assertEquals(listOf("L3 禁止", "用户白名单"), merged.guardRejectReasons)
+        assertEquals(listOf("L3 prohibido", "Lista blanca del usuario"), merged.guardRejectReasons)
     }
 
     @Test
@@ -132,7 +132,7 @@ class DualModeTest {
         )
         assertEquals(ShizukuStatus.NOT_RUNNING, coldStart.status)
         assertEquals(BindAction.AUTO_BIND, coldStart.action)
-        assertFalse("bind 异步窗口期不得把深度源加入扫描", coldStart.status.operational)
+        assertFalse("durante el bind asíncrono no se agrega la fuente profunda al escaneo", coldStart.status.operational)
         assertEquals(
             listOf("temp"),
             ScanSources.build(base, deep, coldStart.status == ShizukuStatus.READY).map { it.name }

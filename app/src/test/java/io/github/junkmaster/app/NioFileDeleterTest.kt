@@ -30,9 +30,9 @@ class NioFileDeleterTest {
         val child = File(dir, "keep.tmp").apply { writeText("do not delete") }
         val r = deleter.delete(dir.absolutePath, true)
         assertFalse(r.success)
-        assertTrue("evita borrados por error放弃必须标记为安全跳过，而不是删除失败", r.safeSkip)
+        assertTrue("evitar un borrado erróneo es omisión segura, no fallo", r.safeSkip)
         assertTrue(r.message.contains("no está vacía"))
-        assertTrue("目录内的文件必须原样保留", child.exists())
+        assertTrue("los archivos de la carpeta deben conservarse", child.exists())
         assertEquals("do not delete", child.readText())
         root.deleteRecursively()
     }
@@ -64,7 +64,7 @@ class NioFileDeleterTest {
         File(dir, "new.tmp").writeText("x")
         val r = deleter.delete(dir.absolutePath, true)
         assertFalse(r.success)
-        assertTrue("扫描/删除竞态属于安全跳过", r.safeSkip)
+        assertTrue("la carrera entre escaneo y borrado es omisión segura", r.safeSkip)
         assertTrue(File(dir, "new.tmp").exists())
         root.deleteRecursively()
     }

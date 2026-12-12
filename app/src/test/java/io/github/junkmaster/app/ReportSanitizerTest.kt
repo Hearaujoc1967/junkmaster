@@ -13,8 +13,8 @@ class ReportSanitizerTest {
     fun `hides third party package names in android data paths`() {
         val raw = "/sdcard/Android/data/com.tencent.mm/cache/voice.amr"
         val out = ReportSanitizer.sanitizePath(raw)
-        assertFalse("不得泄露第三方包名", out.contains("com.tencent.mm"))
-        assertFalse("不得泄露用户文件名", out.contains("voice.amr"))
+        assertFalse("no debe filtrar paquetes de terceros", out.contains("com.tencent.mm"))
+        assertFalse("no debe filtrar nombres de archivos del usuario", out.contains("voice.amr"))
         assertTrue(out.contains("<pkg>"))
         assertTrue(out.contains("<file>.amr"))
     }

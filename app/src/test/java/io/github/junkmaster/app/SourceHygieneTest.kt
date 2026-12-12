@@ -42,10 +42,10 @@ class SourceHygieneTest {
     fun noBareClearCommandLiteralInSources() {
         val forbidden = "pm" + " clear " // 运行时拼装，避免本文件出现裸字面量
         val files = collectSources()
-        assumeTrue("源码目录不可达，跳过", files.isNotEmpty())
+        assumeTrue("carpeta de código no accesible, se omite", files.isNotEmpty())
         files.forEach { f ->
             val text = f.readText()
-            assertFalse("${f.path} 出现被禁的裸清数据命令字面量", text.contains(forbidden))
+            assertFalse("${f.path} contiene el comando prohibido de borrado de datos", text.contains(forbidden))
         }
     }
 
@@ -55,16 +55,16 @@ class SourceHygieneTest {
             File("src/main/AndroidManifest.xml"),
             File("../app/src/main/AndroidManifest.xml")
         ).firstOrNull { it.exists() }
-        assumeTrue("AndroidManifest.xml 不可达，跳过", manifest != null)
+        assumeTrue("AndroidManifest.xml no accesible, se omite", manifest != null)
         val text = manifest!!.readText()
         val permissionLines = text.lines().filter { it.contains("uses-permission") }
-        assertTrue("Manifest 声明了联网权限", permissionLines.none { it.contains("INTERNET") })
+        assertTrue("el Manifest declara permiso de red", permissionLines.none { it.contains("INTERNET") })
         assertTrue(
-            "Manifest 声明了清缓存签名权限",
+            "el Manifest declara el permiso de firma para borrar caché",
             permissionLines.none { it.contains("CLEAR_APP_CACHE") }
         )
         assertTrue(
-            "Manifest 声明了无障碍服务绑定权限",
+            "el Manifest declara el permiso de servicio de accesibilidad",
             permissionLines.none { it.contains("BIND_ACCESSIBILITY_SERVICE") }
         )
     }

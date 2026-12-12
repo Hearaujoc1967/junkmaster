@@ -32,7 +32,7 @@ class CleanExecutorTest {
         val deleted = mutableListOf<String>()
         override fun delete(path: String, isDirectory: Boolean): DeleteOutcome =
             if (path in failOn) {
-                DeleteOutcome(false, "模拟失败")
+                DeleteOutcome(false, "fallo simulado")
             } else {
                 deleted += path
                 DeleteOutcome(true, "ok")
@@ -69,10 +69,10 @@ class CleanExecutorTest {
         val r = CleanExecutor(deleter).execute(items)
         assertEquals(9, r.deletedCount)
         assertEquals(1, r.failedCount)
-        assertFalse("单项失败不应中止整批", r.stoppedEarly)
+        assertFalse("un fallo aislado no debe abortar el lote", r.stoppedEarly)
         assertEquals(1, r.batches)
         assertEquals(9, deleter.deleted.size)
-        assertTrue(r.failedReasons.contains("模拟失败"))
+        assertTrue(r.failedReasons.contains("fallo simulado"))
     }
 
     @Test
@@ -94,7 +94,7 @@ class CleanExecutorTest {
         val r = CleanExecutor(FakeDeleter(fail)).execute(items)
         assertEquals(8, r.deletedCount)
         assertEquals(4, r.failedCount)
-        assertFalse("失败被成功打断，不应触发seguidos失败中止", r.stoppedEarly)
+        assertFalse("los fallos se interrumpieron, no debe abortar por fallos seguidos", r.stoppedEarly)
     }
 
     @Test
@@ -119,7 +119,7 @@ class CleanExecutorTest {
         val deleter = FakeDeleter()
         val r = CleanExecutor(deleter).execute(listOf(tampered))
         assertEquals(0, r.deletedCount)
-        assertFalse("Revisión rechazada不应中止整批", r.stoppedEarly)
+        assertFalse("una revisión rechazada no debe abortar el lote", r.stoppedEarly)
         assertEquals(1, r.guardRejectedCount)
         assertTrue(r.guardRejectReasons.any { it.contains("L3") })
         assertTrue(deleter.deleted.isEmpty())
@@ -191,7 +191,7 @@ class CleanExecutorTest {
         assertTrue(text.contains("\"path\""))
         assertTrue(text.contains("f0.tmp"))
         assertEquals(3, text.trim().lines().size)
-        assertFalse("日志不得记录文件内容", text.contains("content"))
+        assertFalse("el registro no debe guardar el contenido de archivos", text.contains("content"))
     }
 
     @Test
@@ -203,7 +203,7 @@ class CleanExecutorTest {
         assertEquals(10_000L, r.capacityAfter!!)
         assertEquals(0L, r.capacityDelta!!)
         assertEquals(100L, r.freedBytes)
-        assertTrue("容量必须探测共享存储而非根分区", capacity.queried.all { it == StorageRoots.DEFAULT_STORAGE_PATH })
+        assertTrue("la capacidad debe medirse en el almacenamiento compartido, no en la raíz", capacity.queried.all { it == StorageRoots.DEFAULT_STORAGE_PATH })
     }
 
     /** 第四轮真机回归：防误删的主动放弃绝不能被当成删除失败。 */
@@ -230,10 +230,10 @@ class CleanExecutorTest {
         assertEquals(18, r.deletedCount)
         assertEquals(12, r.skippedCount)
         assertEquals(0, r.failedCount)
-        assertFalse("安全跳过不得中止整批", r.stoppedEarly)
+        assertFalse("una omisión segura no debe abortar el lote", r.stoppedEarly)
         assertEquals("", r.stopReason)
         assertTrue(r.skippedReasons.any { it.contains("no está vacía") })
-        assertTrue("跳过项的原因不能混进失败原因", r.failedReasons.isEmpty())
+        assertTrue("los motivos de omisión no deben mezclarse con los de fallo", r.failedReasons.isEmpty())
         assertEquals(18, deleter.deleted.size)
     }
 
@@ -250,7 +250,7 @@ class CleanExecutorTest {
             }
         }
         val r = CleanExecutor(deleter).execute(items)
-        assertTrue("seguidos 5 次硬失败仍必须 fail-closed 中止", r.stoppedEarly)
+        assertTrue("5 fallos graves seguidos deben abortar (fail-closed)", r.stoppedEarly)
         assertEquals(5, r.failedCount)
         assertEquals(3, r.skippedCount)
         assertTrue(r.stopReason.contains("seguidos"))
@@ -263,7 +263,7 @@ class CleanExecutorTest {
         assertEquals(3, r.deletedCount)
         assertEquals(3, r.emptyDirDeletedCount)
         assertEquals(0L, r.freedBytes)
-        assertTrue("只清空目录时必须标记 onlyEmptyDirs", r.onlyEmptyDirs)
+        assertTrue("si solo se vaciaron carpetas debe marcarse onlyEmptyDirs", r.onlyEmptyDirs)
     }
 
     @Test

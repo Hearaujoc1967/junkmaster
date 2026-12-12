@@ -40,7 +40,7 @@ class BasicCacheSourceTest {
         val item = items.single()
         assertEquals(RiskLevel.L1_SAFE, item.riskLevel)
         assertEquals(DeleteMode.DIRECT_DELETE, item.deleteMode)
-        assertTrue("L1 应默认勾选", item.checked)
+        assertTrue("L1 debe venir marcado por defecto", item.checked)
         assertEquals("l1.temp_file", item.ruleId)
         assertEquals(1024L, item.sizeBytes)
     }
@@ -53,7 +53,7 @@ class BasicCacheSourceTest {
             entry("/sdcard/MyApp/cache/voice.amr"),
             entry("/sdcard/MyApp/cache/notes.db")
         )
-        assertTrue("用户文档 / 媒体 / 数据库绝不能默认清", items.isEmpty())
+        assertTrue("documentos / medios / bases de datos del usuario nunca se marcan como borrables", items.isEmpty())
     }
 
     @Test
@@ -63,7 +63,7 @@ class BasicCacheSourceTest {
             entry("/sdcard/Android/obb/com.x/cache/a.tmp"),
             entry("/sdcard/Android/media/com.x/cache/a.tmp")
         )
-        assertTrue("深度区必须由 Shizuku / L2 处理，基础模式不越界", items.isEmpty())
+        assertTrue("la zona profunda va por Shizuku / L2; el modo básico no la toca", items.isEmpty())
     }
 
     @Test
@@ -75,7 +75,7 @@ class BasicCacheSourceTest {
         )
         assertTrue(items.isNotEmpty())
         assertTrue(
-            "L3 路径必须判为禁止且不可勾选",
+            "la ruta L3 debe quedar prohibida y sin poder marcarse",
             items.all { it.riskLevel == RiskLevel.L3_FORBIDDEN && !it.checked && !it.deleteMode.canDelete }
         )
     }

@@ -19,7 +19,7 @@ class DeepGateTest {
 
     @Test
     fun readyAllowsEntry() {
-        val r = DeepGate.decide(3, ShizukuStatus.READY, BindResult.ok("已连接"))
+        val r = DeepGate.decide(3, ShizukuStatus.READY, BindResult.ok("Conectado"))
         assertTrue(r.ok)
         assertEquals(DeepDenyReason.OK, r.reason)
     }
@@ -56,9 +56,9 @@ class DeepGateTest {
 
     @Test
     fun inFlightBindIsNotReportedAsFailure() {
-        val r = DeepGate.decide(1, ShizukuStatus.NOT_RUNNING, BindResult.ok("已发起绑定，等待 UserService 连接"))
+        val r = DeepGate.decide(1, ShizukuStatus.NOT_RUNNING, BindResult.ok("Vinculación iniciada, esperando la conexión de UserService"))
         assertEquals(DeepDenyReason.BINDING, r.reason)
-        assertTrue("正在绑定时要带上补充说明", r.detail.contains("等待"))
+        assertTrue("mientras vincula debe incluir la explicación", r.detail.contains("esperando"))
     }
 
     @Test
@@ -66,10 +66,10 @@ class DeepGateTest {
         val r = DeepGate.decide(
             1,
             ShizukuStatus.NOT_RUNNING,
-            BindResult.fail("Shizuku 服务未运行：请先在 Shizuku 里启动服务")
+            BindResult.fail("Servicio Shizuku no iniciado: inícielo primero en Shizuku")
         )
         assertEquals(DeepDenyReason.BIND_FAILED, r.reason)
-        assertTrue("失败原因必须原样带给用户", r.detail.contains("启动服务"))
+        assertTrue("el motivo del fallo debe llegar tal cual al usuario", r.detail.contains("inícielo"))
     }
 
     @Test

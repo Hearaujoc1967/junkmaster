@@ -49,7 +49,7 @@ class BindTraceTest {
 
     @Test
     fun lastFailurePointsToFirstBrokenStep() {
-        assertNull("没有失败时不应返回失败项", BindTrace.lastFailure())
+        assertNull("sin fallos no debe devolver ningún fallo", BindTrace.lastFailure())
         BindTrace.record("pingBinder", true, "alive")
         BindTrace.record("bindUserService", false, "IllegalStateException: not granted")
         BindTrace.record("probe", true, "uid=2000")
@@ -65,10 +65,10 @@ class BindTraceTest {
         val long = "x".repeat(500)
         BindTrace.record("bindUserService", false, "boom\nstack" + long)
         val text = BindTrace.render()
-        assertTrue("详情必须压成一行，避免报告错行", text.contains("FAIL"))
+        assertTrue("el detalle debe ir en una sola línea", text.contains("FAIL"))
         assertFalse(text.contains("\n   at "))
-        assertEquals("每一行一条记录", 1, text.lines().size)
-        assertTrue("详情必须截断", text.length < 400)
+        assertEquals("un registro por línea", 1, text.lines().size)
+        assertTrue("el detalle debe truncarse", text.length < 400)
     }
 
     @Test
@@ -78,10 +78,10 @@ class BindTraceTest {
 
     @Test
     fun bindResultCarriesReason() {
-        val ok = BindResult.ok("已发起绑定")
-        val fail = BindResult.fail("Shizuku 服务未运行")
+        val ok = BindResult.ok("Vinculación iniciada")
+        val fail = BindResult.fail("Servicio Shizuku no iniciado")
         assertTrue(ok.started)
         assertFalse(fail.started)
-        assertEquals("Shizuku 服务未运行", fail.reason)
+        assertEquals("Servicio Shizuku no iniciado", fail.reason)
     }
 }

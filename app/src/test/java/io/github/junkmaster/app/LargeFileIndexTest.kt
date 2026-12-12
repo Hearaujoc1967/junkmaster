@@ -90,12 +90,12 @@ class LargeFileIndexTest {
         val item = LargeFileIndex.toItem(entry("/storage/emulated/0/WeiXin/huge.mp4"), now)
         assertEquals(DeleteMode.REPORT_ONLY, item.deleteMode)
         assertEquals(RiskLevel.L2_CONFIRM, item.riskLevel)
-        assertFalse("仅索引项绝不能默认勾选", item.checked)
-        assertTrue("仅报告项不可勾选", !item.deleteMode.canDelete)
+        assertFalse("un elemento solo indexado nunca viene marcado", item.checked)
+        assertTrue("un elemento solo informativo no se puede marcar", !item.deleteMode.canDelete)
         assertFalse(item.isSafe)
         // 完整路径必须原样带出，老板要靠它自己去文件管理器找
         assertEquals("/storage/emulated/0/WeiXin/huge.mp4", item.path)
-        assertTrue("原因里要说明多久没改动", item.reason.contains("40"))
+        assertTrue("el motivo debe decir hace cuánto no cambia", item.reason.contains("40"))
     }
 
     @Test
@@ -155,6 +155,6 @@ class LargeFileIndexTest {
         val out = mutableListOf<String>()
         LargeFileScanner({ listOf(entry("/storage/emulated/0/a/big.bin")) }, now = { now })
             .collect(session) { out += it.path }
-        assertTrue("取消后不得再产出任何项", out.isEmpty())
+        assertTrue("tras cancelar no debe producir más elementos", out.isEmpty())
     }
 }

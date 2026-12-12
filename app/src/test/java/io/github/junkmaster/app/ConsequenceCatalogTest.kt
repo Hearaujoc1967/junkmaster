@@ -14,17 +14,17 @@ class ConsequenceCatalogTest {
     fun everyConsequenceHasNonBlankChineseText() {
         assertTrue(ConsequenceCatalog.all().isNotEmpty())
         ConsequenceCatalog.all().forEach { c ->
-            assertTrue("${c.id} summary 为空", c.summary.isNotBlank())
-            assertTrue("${c.id} detail 为空", c.detail.isNotBlank())
-            assertTrue("${c.id} impact 为空", c.impact.isNotBlank())
-            assertTrue("${c.id} id 为空", c.id.isNotBlank())
+            assertTrue("${c.id} summary vacío", c.summary.isNotBlank())
+            assertTrue("${c.id} detail vacío", c.detail.isNotBlank())
+            assertTrue("${c.id} impact vacío", c.impact.isNotBlank())
+            assertTrue("${c.id} id vacío", c.id.isNotBlank())
         }
     }
 
     @Test
     fun recoverableIsAlwaysFalse() {
         ConsequenceCatalog.all().forEach { c ->
-            assertFalse("${c.id} 不得宣称可恢复", c.recoverable)
+            assertFalse("${c.id} no debe decir que es recuperable", c.recoverable)
         }
         // 兜底文案也不可恢复
         assertFalse(ConsequenceCatalog.byId("does.not.exist").recoverable)
@@ -34,7 +34,7 @@ class ConsequenceCatalogTest {
     fun catalogCoversEveryRule() {
         BuiltInRules.all.forEach { rule ->
             assertTrue(
-                "ConsequenceCatalog 缺少 ${rule.consequenceId}（规则 ${rule.id}）",
+                "ConsequenceCatalog no tiene ${rule.consequenceId} (regla ${rule.id})",
                 ConsequenceCatalog.has(rule.consequenceId)
             )
             assertEquals(rule.consequenceId, ConsequenceCatalog.byId(rule.consequenceId).id)

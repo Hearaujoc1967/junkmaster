@@ -226,7 +226,7 @@ class PathGuardTest {
         assertTrue(StorageRoots.isSystemMountChain("/mnt/user/0/primary"))
         assertTrue(StorageRoots.isSystemMountChain("/storage"))
         assertTrue(StorageRoots.isSystemMountChain("/"))
-        assertFalse("/sdcard/Download 不能被当成系统挂载链", StorageRoots.isSystemMountChain("/sdcard/Download"))
+        assertFalse("/sdcard/Download no es un montaje del sistema", StorageRoots.isSystemMountChain("/sdcard/Download"))
         assertFalse(StorageRoots.isSystemMountChain("/sdcard/Android/data/com.x/cache"))
         assertFalse(StorageRoots.isSystemMountChain("/data/data"))
         assertEquals("/sdcard/download", StorageRoots.normalizeDir("\\sdcard\\Download\\"))

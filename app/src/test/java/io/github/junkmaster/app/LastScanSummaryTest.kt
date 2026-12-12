@@ -36,9 +36,9 @@ class LastScanSummaryTest {
         assertTrue(text.contains("l1_checked=2"))
         assertTrue(text.contains("categories="))
         assertTrue(text.contains("l1.temp_file=2"))
-        assertFalse("摘要不得含路径", text.contains("/sdcard"))
-        assertFalse("摘要不得含第三方包名", text.contains("com."))
-        assertFalse("摘要不得含文件名", text.contains("a.tmp"))
+        assertFalse("el resumen no debe contener rutas", text.contains("/sdcard"))
+        assertFalse("el resumen no debe contener paquetes de terceros", text.contains("com."))
+        assertFalse("el resumen no debe contener nombres de archivo", text.contains("a.tmp"))
     }
 
     @Test

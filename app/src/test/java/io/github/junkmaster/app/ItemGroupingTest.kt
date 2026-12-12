@@ -92,13 +92,13 @@ class ItemGroupingTest {
         val deep = ItemGrouping.deepItems(items)
         val report = ItemGrouping.reportItems(items)
 
-        assertEquals("免权限只含不需要 Shizuku 的 L1", 1, local.size)
-        assertEquals("深度含 Shizuku 缓存与 L2 可删项", 2, deep.size)
-        assertEquals("仅报告含 REPORT_ONLY 与 L3", 2, report.size)
+        assertEquals("sin permisos solo incluye L1 que no requiere Shizuku", 1, local.size)
+        assertEquals("profundo incluye caché Shizuku y elementos L2 borrables", 2, deep.size)
+        assertEquals("solo informe incluye REPORT_ONLY y L3", 2, report.size)
 
         val union = (local + deep + report).map { it.id }.toSet()
-        assertEquals("三项分区并集必须覆盖全部", items.size, union.size)
-        assertEquals("三项分区数量之和必须等于总数", items.size, local.size + deep.size + report.size)
+        assertEquals("la unión de las tres partes debe cubrir todo", items.size, union.size)
+        assertEquals("la suma de las tres partes debe igualar el total", items.size, local.size + deep.size + report.size)
         assertTrue(ItemGrouping.reportItems(items).none { it.deleteMode.canDelete && it.riskLevel != RiskLevel.L3_FORBIDDEN })
     }
 
@@ -149,7 +149,7 @@ class ItemGroupingTest {
         assertEquals(3, groups.first().count)
         assertEquals(360L, groups.first().totalBytes)
         assertEquals(
-            "组内必须按体积降序",
+            "dentro del grupo se ordena por tamaño descendente",
             listOf(300L, 50L, 10L),
             groups.first().items.map { it.sizeBytes }
         )
@@ -167,7 +167,7 @@ class ItemGroupingTest {
         val groups = ItemGrouping.group(items)
         assertEquals(1, groups.size)
         assertEquals(ConsequenceCatalog.TEMP_FILE, groups.single().consequenceId)
-        assertTrue("同类 5 项只渲染一份后果说明", groups.single().count == 5)
+        assertTrue("5 elementos iguales muestran una sola explicación", groups.single().count == 5)
     }
 
     @Test
@@ -179,7 +179,7 @@ class ItemGroupingTest {
         val g = ItemGrouping.group(items).single()
         assertTrue(g.checkable)
         assertEquals(1, g.checkedCount)
-        assertFalse("部分勾选时组头不能显示全选", g.allChecked)
+        assertFalse("con marcado parcial la cabecera no muestra todo marcado", g.allChecked)
         assertTrue(g.partiallyChecked)
 
         val all = ItemGrouping.group(items.map { it.copy(checked = true) }).single()
@@ -201,7 +201,7 @@ class ItemGroupingTest {
             )
         )
         val g = ItemGrouping.group(items).single()
-        assertFalse("L3 组永不可勾选", g.checkable)
+        assertFalse("un grupo L3 nunca se puede marcar", g.checkable)
         assertFalse(g.allChecked)
         assertEquals(0, g.checkedCount)
     }
@@ -212,7 +212,7 @@ class ItemGroupingTest {
             item("/sdcard/a.tmp", requiresShizuku = false),
             item("/sdcard/b.tmp", requiresShizuku = true)
         )
-        assertFalse("同组混有免权限项时不标整组需 Shizuku", ItemGrouping.group(mixed).single().requiresShizuku)
+        assertFalse("con elementos sin permisos el grupo no se marca como Shizuku", ItemGrouping.group(mixed).single().requiresShizuku)
 
         val allDeep = listOf(
             item("/sdcard/Android/data/com.x/cache/a", requiresShizuku = true),
