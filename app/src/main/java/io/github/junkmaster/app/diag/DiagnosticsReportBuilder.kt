@@ -35,15 +35,15 @@ class DiagnosticsReportBuilder(private val context: Context) {
 
     fun build(userNote: String): String {
         val sb = StringBuilder()
-        section(sb, "报告头")
+        section(sb, "Encabezado del informe")
         line(sb, "generated", SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date()))
         line(sb, "report_format", REPORT_FORMAT)
-        line(sb, "app", "安卓垃圾清扫大师 / " + BuildConfig.APPLICATION_ID)
+        line(sb, "app", "JunkMaster / " + BuildConfig.APPLICATION_ID)
         line(sb, "version", BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")")
         line(sb, "build_type", BuildConfig.BUILD_TYPE)
         line(sb, "signer_sha256", signerSha256())
 
-        section(sb, "设备与系统")
+        section(sb, "Dispositivo y sistema")
         line(sb, "manufacturer", Build.MANUFACTURER)
         line(sb, "model", Build.MODEL)
         line(sb, "brand", Build.BRAND)
@@ -52,7 +52,7 @@ class DiagnosticsReportBuilder(private val context: Context) {
         line(sb, "display", Build.DISPLAY)
         line(sb, "fingerprint", Build.FINGERPRINT)
 
-        section(sb, "权限状态")
+        section(sb, "Estado de permisos")
         val (allFiles, usage) = try {
             AppServices.basePermissions()
         } catch (t: Throwable) {
@@ -62,7 +62,7 @@ class DiagnosticsReportBuilder(private val context: Context) {
         line(sb, "usage_stats", usage)
         line(sb, "notifications", notificationsState())
 
-        section(sb, "Shizuku 状态与能力")
+        section(sb, "Estado y capacidades de Shizuku")
         val status = try {
             AppServices.shizuku.currentStatus().label
         } catch (t: Throwable) {
@@ -95,14 +95,14 @@ class DiagnosticsReportBuilder(private val context: Context) {
         }
         sb.append(ReportSanitizer.sanitize(traceText, MAX_BIND_TRACE_CHARS)).append('\n')
 
-        section(sb, "存储容量")
+        section(sb, "Capacidad de almacenamiento")
         val root = try { AppServices.storageRoot() } catch (t: Throwable) { "/" }
         val probe = JvmCapacityProbe()
         line(sb, "capacity_probe_partition", "external_storage")
         line(sb, "usable_bytes", probe.usableBytes(root))
         line(sb, "total_bytes", probe.totalBytes(root))
 
-        section(sb, "存储与路径探针（实测，已脱敏；不输出任何路径）")
+        section(sb, "Sondeo de almacenamiento y rutas (medido, anonimizado; no muestra rutas)")
         val probeText = try {
             StorageProbe.lines(context).joinToString("\n")
         } catch (t: Throwable) {
@@ -110,29 +110,29 @@ class DiagnosticsReportBuilder(private val context: Context) {
         }
         sb.append(ReportSanitizer.sanitize(probeText, MAX_PROBE_CHARS)).append('\n')
 
-        section(sb, "最近一次扫描分布（已脱敏；只有计数与规则 ID，无路径）")
+        section(sb, "Distribución del último escaneo (anonimizada; solo conteos e ID de reglas, sin rutas)")
         val lastScan = try {
             LastScanSummary.read(AppServices.lastScanFile())
         } catch (t: Throwable) {
             ""
         }
         sb.append(
-            if (lastScan.isBlank()) "无扫描记录（安装后尚未执行过只读扫描）\n"
+            if (lastScan.isBlank()) "Sin registro de escaneo (no se ha hecho ninguno de solo lectura desde la instalación)\n"
             else ReportSanitizer.sanitize(lastScan, MAX_LAST_SCAN_CHARS).trimEnd() + "\n"
         )
 
-        section(sb, "最近一次清理结果（已脱敏；无路径）")
+        section(sb, "Resultado de la última limpieza (anonimizado; sin rutas)")
         val lastClean = try {
             LastCleanSummary.read(AppServices.lastCleanFile())
         } catch (t: Throwable) {
             ""
         }
         sb.append(
-            if (lastClean.isBlank()) "无清理记录（安装后尚未执行过一键清理）\n"
+            if (lastClean.isBlank()) "Sin registro de limpieza (no se ha hecho ninguna desde la instalación)\n"
             else ReportSanitizer.sanitize(lastClean, MAX_LAST_CLEAN_CHARS).trimEnd() + "\n"
         )
 
-        section(sb, "清理日志（聚合，已脱敏；不输出任何路径）")
+        section(sb, "Registro de limpieza (agregado, anonimizado; no muestra rutas)")
         val files = try {
             AppServices.journalFiles()
         } catch (t: Throwable) {
@@ -178,7 +178,7 @@ class DiagnosticsReportBuilder(private val context: Context) {
             ReportSanitizer.sanitize(summary.lastReason.ifBlank { "none" }, MAX_REASON_CHARS)
         )
 
-        section(sb, "最近一次崩溃栈（已脱敏）")
+        section(sb, "Traza del último cierre inesperado (anonimizada)")
         val crash = try {
             val f = AppServices.crashFile()
             if (f.isFile) f.readText(Charsets.UTF_8) else ""
@@ -186,20 +186,20 @@ class DiagnosticsReportBuilder(private val context: Context) {
             ""
         }
         sb.append(
-            if (crash.isBlank()) "无崩溃记录\n"
+            if (crash.isBlank()) "Sin registro de cierres inesperados\n"
             else ReportSanitizer.sanitize(crash, MAX_CRASH_CHARS) + "\n"
         )
 
-        section(sb, "用户附注")
+        section(sb, "Nota del usuario")
         sb.append(
-            if (userNote.isBlank()) "（未填写）\n"
+            if (userNote.isBlank()) "(sin completar)\n"
             else ReportSanitizer.sanitize(userNote, MAX_NOTE_CHARS) + "\n"
         )
 
-        sb.append("\n提示：本报告已脱敏，发送前请自行检查；本应用不自动上传、不联网。\n")
+        sb.append("\nAviso: este informe está anonimizado, revíselo antes de enviarlo; la app no sube nada ni usa la red.\n")
         sb.append("Aviso: Si dice Servicio Shizuku no detectado, está instalado pero no iniciado. La limpieza básica no depende de él.\n")
-        sb.append("提示：skipped 为防误删策略主动放弃的项，不是失败；only_empty_dirs=true 表示本次只清了不占空间的空目录。\n")
-        sb.append("提示：bind_trace 记录绑定每一步（ping / 授权 / bindUserService / 回调 / probe），其中 FAIL 那行就是卡点。\n")
+        sb.append("Aviso: skipped son elementos omitidos a propósito para evitar borrados erróneos, no son fallos; only_empty_dirs=true indica que esta vez solo se limpiaron carpetas vacías, que no ocupan espacio.\n")
+        sb.append("Aviso: bind_trace registra cada paso de la vinculación (ping / permiso / bindUserService / callback / probe); la línea con FAIL es donde se atascó.\n")
         return sb.toString()
     }
 
@@ -268,7 +268,7 @@ class DiagnosticsReportBuilder(private val context: Context) {
             "not_granted"
         }
     } catch (t: IllegalStateException) {
-        "unavailable (服务未运行，binder 不可用)"
+        "unavailable (servicio no iniciado, binder no disponible)"
     } catch (t: Throwable) {
         "unknown (" + t.javaClass.simpleName + ")"
     }
