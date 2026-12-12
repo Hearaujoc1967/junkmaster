@@ -197,7 +197,7 @@ class DiagnosticsReportBuilder(private val context: Context) {
         )
 
         sb.append("\n提示：本报告已脱敏，发送前请自行检查；本应用不自动上传、不联网。\n")
-        sb.append("提示：若 status 显示「未检测到 Shizuku 服务」，说明 Shizuku 只安装未启动；基础清扫不依赖它。\n")
+        sb.append("Aviso: Si dice Servicio Shizuku no detectado, está instalado pero no iniciado. La limpieza básica no depende de él.\n")
         sb.append("提示：skipped 为防误删策略主动放弃的项，不是失败；only_empty_dirs=true 表示本次只清了不占空间的空目录。\n")
         sb.append("提示：bind_trace 记录绑定每一步（ping / 授权 / bindUserService / 回调 / probe），其中 FAIL 那行就是卡点。\n")
         return sb.toString()

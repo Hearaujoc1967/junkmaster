@@ -7,11 +7,11 @@ package io.github.junkmaster.app.shizuku
  * operational=true 仅 READY，其余一律 fail-closed。
  */
 enum class ShizukuStatus(val label: String, val operational: Boolean) {
-    NOT_INSTALLED("未检测到 Shizuku 服务（未安装或未启动）", false),
-    NOT_RUNNING("服务未运行", false),
-    NEED_PERMISSION("需要授权", false),
-    READY("已就绪", true),
-    LOST("已掉线（fail-closed）", false),
-    DENIED("权限被拒", false),
-    PORTER("备选桥接", false)
+    NOT_INSTALLED("Servicio Shizuku no detectado (instalar o iniciar)", false),
+    NOT_RUNNING("Servicio detenido", false),
+    NEED_PERMISSION("Requiere permiso", false),
+    READY("Listo", true),
+    LOST("Desconectado (fail-closed)", false),
+    DENIED("Permiso denegado", false),
+    PORTER("Puente alterno", false)
 }

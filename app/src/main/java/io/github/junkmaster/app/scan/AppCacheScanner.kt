@@ -8,7 +8,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class AppCacheScanner(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("应用外部 cache / code_cache（L1）", provider, evaluator) {
+) : FilteringItemSource("Caché externa de apps / code_cache (L1)", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null

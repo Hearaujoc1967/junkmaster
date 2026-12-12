@@ -11,7 +11,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class DownloadScanner(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("Download 大文件 / 旧 APK（仅报告）", provider, evaluator) {
+) : FilteringItemSource("Descargas: archivos grandes / APK antiguos (solo informe)", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null

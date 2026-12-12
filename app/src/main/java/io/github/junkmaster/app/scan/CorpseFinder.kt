@@ -16,7 +16,7 @@ class CorpseFinder(
     private val nowMs: Long = System.currentTimeMillis()
 ) : ItemSource {
 
-    override val name: String = "卸载残留（L2）"
+    override val name: String = "Restos de desinstalación (L2)"
 
     override fun collect(session: ScanSession, emit: (ScanItem) -> Unit) {
         val installed = installedPackages()

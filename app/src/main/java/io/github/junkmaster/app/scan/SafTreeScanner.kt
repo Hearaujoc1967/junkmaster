@@ -17,7 +17,7 @@ class SafTreeScanner(
     private val evaluator: RuleEvaluator = RuleEvaluator()
 ) : ItemSource {
 
-    override val name: String = "SAF 目录树（只读）"
+    override val name: String = "Árbol de carpetas SAF (solo lectura)"
 
     override fun collect(session: ScanSession, emit: (ScanItem) -> Unit) {
         if (session.cancelled) return

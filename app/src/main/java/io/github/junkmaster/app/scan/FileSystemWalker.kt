@@ -50,6 +50,9 @@ class FileSystemWalker(private val followSymlinks: Boolean = false) {
     ) {
         if (depth > maxDepth) return
         for (f in children) {
+            ScanActivity.visited++
+            ScanActivity.lastBeatMs = System.currentTimeMillis()
+            if (ScanActivity.cancelled) return
             if (!followSymlinks && isSymlink(f)) continue
             val isDir = try { f.isDirectory } catch (t: Throwable) { false }
             // 目录只列举一次：既用于递归，也用于判定「是否真的能读」。

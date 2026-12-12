@@ -16,7 +16,7 @@ class MediaStoreScanner(
     private val evaluator: RuleEvaluator = RuleEvaluator()
 ) : ItemSource {
 
-    override val name: String = "Download（MediaStore，仅报告）"
+    override val name: String = "Descargas (MediaStore, solo informe)"
 
     override fun collect(session: ScanSession, emit: (ScanItem) -> Unit) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return

@@ -107,7 +107,7 @@ class LargeFileScanner(
     private val now: () -> Long = { System.currentTimeMillis() }
 ) : ItemSource {
 
-    override val name: String = "大文件索引（>=50 MB 且超过 30 天，仅报告）"
+    override val name: String = "Índice de archivos grandes (>=50 MB y más de 30 días, solo informe)"
 
     override fun collect(session: ScanSession, emit: (ScanItem) -> Unit) {
         val nowMs = now()

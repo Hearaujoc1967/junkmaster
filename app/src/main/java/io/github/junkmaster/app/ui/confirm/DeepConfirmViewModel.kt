@@ -47,6 +47,7 @@ class DeepConfirmViewModel : ViewModel() {
                 isCancelled = { gateway.currentStatus() != ShizukuStatus.READY }
             )
             AppSession.cleanReport = report
+            io.github.junkmaster.app.scan.ResultStore.remove(AppSession.pendingSelection, report)
             AppServices.writeLastClean(report)
             _done.value = true
         }

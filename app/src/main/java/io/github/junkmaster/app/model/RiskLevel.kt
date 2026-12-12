@@ -13,7 +13,7 @@ enum class RiskLevel(
     /** 「是否安全」徽标：仅 L1 为安全 */
     val safe: Boolean
 ) {
-    L1_SAFE("L1", "L1 安全", isDeletable = true, defaultChecked = true, safe = true),
-    L2_CONFIRM("L2", "L2 需确认", isDeletable = true, defaultChecked = false, safe = false),
-    L3_FORBIDDEN("L3", "L3 禁止", isDeletable = false, defaultChecked = false, safe = false)
+    L1_SAFE("L1", "L1 Seguro", isDeletable = true, defaultChecked = true, safe = true),
+    L2_CONFIRM("L2", "L2 Requiere confirmación", isDeletable = true, defaultChecked = false, safe = false),
+    L3_FORBIDDEN("L3", "L3 Prohibido", isDeletable = false, defaultChecked = false, safe = false)
 }

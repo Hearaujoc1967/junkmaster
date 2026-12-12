@@ -20,7 +20,7 @@ class EmptyDirFinder(
     private val evaluator: RuleEvaluator = RuleEvaluator()
 ) : ItemSource {
 
-    override val name: String = "空目录（L1）"
+    override val name: String = "Carpetas vacías (L1)"
 
     override fun collect(session: ScanSession, emit: (ScanItem) -> Unit) {
         val entries = provider()

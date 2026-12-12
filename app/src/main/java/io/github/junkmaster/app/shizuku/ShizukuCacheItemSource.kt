@@ -22,7 +22,7 @@ class ShizukuCacheItemSource(
     )
 ) : ItemSource {
 
-    override val name: String = "Shizuku 深度 · 应用缓存（L1，可直接清）"
+    override val name: String = "Shizuku profundo · Caché de apps (L1, limpieza directa)"
 
     override fun collect(session: ScanSession, emit: (ScanItem) -> Unit) {
         if (gateway.currentStatus() != ShizukuStatus.READY) return

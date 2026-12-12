@@ -61,7 +61,7 @@ class ShizukuGateway(
     val features: StateFlow<ShizukuFeatures> = _features
 
     /** 最近一次 bind() 的结果，供 Shizuku 设置页 / 首页直接展示原因。 */
-    private val _lastBind = MutableStateFlow(BindResult(false, "尚未尝试绑定"))
+    private val _lastBind = MutableStateFlow(BindResult(false, "Aún no vinculado"))
     val lastBind: StateFlow<BindResult> = _lastBind
 
     @Volatile private var bridge: IPrivilegedBridge? = null
@@ -91,6 +91,7 @@ class ShizukuGateway(
 
     init {
         try {
+            Shizuku.addBinderReceivedListenerSticky { android.os.Handler(android.os.Looper.getMainLooper()).post { requestPermission() } }
             Shizuku.addRequestPermissionResultListener(
                 Shizuku.OnRequestPermissionResultListener { requestCode, grantResult ->
                     if (requestCode == REQUEST_CODE) {

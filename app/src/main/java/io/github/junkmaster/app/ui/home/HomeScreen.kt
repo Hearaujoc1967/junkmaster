@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -98,7 +99,7 @@ fun HomeScreen(navController: NavController) {
                             ),
                     style = MaterialTheme.typography.bodySmall
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     if (!permissions.allFiles && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         Button(onClick = {
                             val intent = Intent(
@@ -125,7 +126,10 @@ fun HomeScreen(navController: NavController) {
 
         Button(
             onClick = {
-                AppSession.reset()
+                if (!io.github.junkmaster.app.scan.ScanRunner.running) {
+                    AppSession.reset()
+                    io.github.junkmaster.app.scan.ScanRunner.resetIfFinished()
+                }
                 navController.navigate(Routes.SCAN_PROGRESS)
             },
             modifier = Modifier.fillMaxWidth()
@@ -137,6 +141,19 @@ fun HomeScreen(navController: NavController) {
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
+        OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = {
+            if (!io.github.junkmaster.app.scan.ScanRunner.running) {
+                val saved = io.github.junkmaster.app.scan.ResultStore.load()
+                if (saved == null) {
+                    Toast.makeText(context, "No hay resultado guardado", Toast.LENGTH_SHORT).show()
+                } else {
+                    AppSession.reset()
+                    AppSession.scanResult = saved
+                    navController.navigate(Routes.SCAN_RESULT)
+                }
+            }
+        }) { Text("Ver último resultado" + (io.github.junkmaster.app.scan.ResultStore.date()?.let { " · $it" } ?: "")) }
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(12.dp)) {

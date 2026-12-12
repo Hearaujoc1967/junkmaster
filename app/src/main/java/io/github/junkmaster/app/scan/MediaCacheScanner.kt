@@ -11,7 +11,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class MediaCacheScanner(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("聊天附件缓存（L2）", provider, evaluator) {
+) : FilteringItemSource("Caché de adjuntos de chat (L2)", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null

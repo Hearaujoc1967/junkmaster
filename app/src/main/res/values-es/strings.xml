@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    
+    <string name="app_name">Limpiador de basura de Android</string>
+    <string name="app_name_short">Maestro de limpieza</string>
+
+    
+    <string name="irreversible_banner">La eliminación es irrecuperable · No hay papelera de reciclaje para esta aplicación</string>
+    <string name="irreversible_detail">La eliminación es irreversible, no hay papelera de reciclaje: Android no tiene una papelera de reciclaje en el sistema, los archivos eliminados no ingresarán a la papelera de reciclaje y no se proporciona deshacer ni revertir.</string>
+
+    
+    <string name="common_back">devolver</string>
+    <string name="common_confirm">confirmar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_close">cierre</string>
+    <string name="common_know">sabía</string>
+    <string name="common_size">tamaño</string>
+    <string name="common_path">camino</string>
+    <string name="common_bytes">byte</string>
+    <string name="common_readonly">solo lectura</string>
+
+    
+    <string name="home_title">Limpiador de basura de Android</string>
+    <string name="home_capacity_title">espacio disponible</string>
+    <string name="home_capacity_format">Disponible %1$s / Total %2$s</string>
+    <string name="home_l1_button">Escanea y limpia tu teléfono</string>
+    <string name="home_l1_button_hint">Escanee primero solo lectura y luego elimínelo después de confirmar cada elemento.</string>
+    <string name="home_scan_button">Iniciar análisis de solo lectura</string>
+    <string name="home_shizuku_card_title">Limpieza profunda de Shizuku</string>
+    <string name="home_shizuku_status_prefix">estado:</string>
+    <string name="home_entries_title">rango limpio</string>
+    <string name="home_entry_corpse">Desinstalar los restos</string>
+    <string name="home_entry_temp">Archivos temporales/registros/miniaturas/directorios vacíos</string>
+    <string name="home_entry_chat">Caché de archivos adjuntos de la aplicación de chat</string>
+    <string name="home_entry_download">Descargar archivo grande / APK antiguo (solo informe)</string>
+    <string name="home_entry_large">Indexación de archivos grandes de más de 30 días (solo informe, proporciona la ruta completa)</string>
+    <string name="home_nav_settings">Configuración y lista blanca</string>
+    <string name="home_nav_about">Acerca de y licencias</string>
+    <string name="home_nav_shizuku">Configuración de Shizuku</string>
+    <string name="home_readonly_hint">Escanee como solo lectura y nunca elimine ningún archivo</string>
+    <string name="home_mode_hint">Puedes limpiar basura de seguridad básica con un solo clic incluso sin abrir Shizuku; habilitar y vincular a Shizuku para desbloquear la limpieza profunda, como el caché de aplicaciones</string>
+    <string name="home_shizuku_unlock_hint">Después de activar Shizuku, puede obtener permisos de limpieza profunda similares a SD Maid: caché de aplicaciones, residuos de desinstalación, caché de archivos adjuntos de chat; la eliminación profunda aún debe confirmarse una por una.</string>
+    <string name="home_shizuku_not_running">El servicio profundo no está listo: la limpieza básica no se ve afectada; La limpieza profunda, como la caché de aplicaciones, no está disponible temporalmente. Puede verificar el motivo específico o volver a vincular en la configuración de Shizuku.</string>
+    <string name="home_shizuku_last_reason">Último límite: %1$s</string>
+    <string name="home_open_shizuku">Abre Shizuku para iniciar el servicio.</string>
+    <string name="home_open_shizuku_failed">Shizuku no encontrado, instale e inicie el servicio primero</string>
+    <string name="home_permission_title">Permisos de limpieza básicos (no relacionados con Shizuku)</string>
+    <string name="home_permission_all_files">Acceso a todos los archivos</string>
+    <string name="home_permission_usage">Acceso de uso (leer el tamaño de caché de cada aplicación)</string>
+    <string name="home_permission_granted">otorgada</string>
+    <string name="home_permission_missing">no concedido</string>
+    <string name="home_permission_action">Quitar permisos de archivos</string>
+    <string name="home_permission_usage_action">Permitir</string>
+
+    
+    <string name="scan_progress_title">Exploración</string>
+    <string name="scan_progress_phase">Escaneando solo lectura...</string>
+    <string name="scan_progress_readonly">El escaneo es un ensayo de solo lectura y no eliminará ningún archivo.</string>
+    <string name="scan_progress_found">%1$d elementos encontrados</string>
+    <string name="scan_progress_cancel">Cancelar escaneo</string>
+    <string name="scan_progress_cancelled">Escaneo cancelado</string>
+    <string name="scan_progress_go_result">Ver resultados del análisis</string>
+
+    
+    <string name="scan_result_title">Resultados del escaneo</string>
+    <string name="scan_result_l1">L1 · Elementos de seguridad (marcados de forma predeterminada, borrados con un clic)</string>
+    <string name="scan_result_l2">L2 · Se requiere confirmación (todo sin marcar de forma predeterminada)</string>
+    <string name="scan_result_l3">L3 · Prohibido (bloqueo codificado)</string>
+    <string name="scan_result_report_only">Sólo informar (no eliminar)</string>
+    <string name="scan_result_total">Totalmente se puede limpiar.</string>
+    <string name="scan_result_selected">%1$d artículos seleccionados, por un total de %2$s</string>
+    <string name="scan_result_clean">Borrar selección</string>
+    <string name="scan_result_deep_confirm">Ingrese una confirmación detallada</string>
+    <string name="scan_result_empty">No se encontraron artículos que se puedan limpiar</string>
+    <string name="scan_result_need_shizuku">La limpieza profunda requiere Shizuku, primero complete el enlace</string>
+    <string name="scan_result_base_hint">La limpieza básica segura no requiere Shizuku, solo limpieza con un clic</string>
+    <string name="scan_result_need_shizuku_item">Requiere permisos profundos de Shizuku (caché de aplicaciones/desinstalar residuos/archivos adjuntos de chat)</string>
+    <string name="scan_result_shizuku_l1">L1 · Caché de profundidad de Shizuku (se puede borrar directamente, requiere Shizuku)</string>
+
+    
+    <string name="scan_tab_local">Sin permiso</string>
+    <string name="scan_tab_deep">Requiere Shizuku</string>
+    <string name="scan_tab_report">Sólo informe</string>
+    <string name="scan_tab_local_hint">Estos elementos no requieren Shizuku y se pueden borrar directamente después de ser verificados; agrupados por tipo, consecuencias similares solo se explican una vez</string>
+    <string name="scan_tab_deep_hint">El caché de aplicaciones, los residuos de desinstalación, etc. requieren permisos profundos de Shizuku y deben confirmarse uno por uno antes de poder eliminarlos.</string>
+    <string name="scan_tab_report_hint">La descarga de archivos grandes, APK antiguos e índices de archivos grandes de más de 30 días siempre se informan únicamente; Las rutas protegidas L3 están codificadas y prohibidas. Haga clic en cualquier elemento para ver la ruta completa</string>
+    <string name="scan_tab_local_empty">Esta máquina no ha encontrado elementos que puedan limpiarse directamente. Puede cambiar a "Se requiere Shizuku" para ver elementos en profundidad.</string>
+    <string name="group_count_format">%1$d artículos · %2$s</string>
+    <string name="group_needs_shizuku">Requiere Shizuku</string>
+    <string name="item_last_modified">Última modificación %1$s · %2$s</string>
+    <string name="item_modified_days">Última modificación por %1$s · Sin cambios en %2$d días</string>
+
+    
+    <string name="path_detail_title">Ruta real/ubicación del archivo</string>
+    <string name="path_detail_type">tipo</string>
+    <string name="path_detail_type_file">documento</string>
+    <string name="path_detail_type_dir">carpeta</string>
+    <string name="path_detail_type_unknown">—</string>
+    <string name="path_detail_size">tamaño</string>
+    <string name="path_detail_modified">última modificación</string>
+    <string name="path_detail_state">Estado actual</string>
+    <string name="path_detail_probing">Lectura…</string>
+    <string name="path_detail_exists">Existe y se puede acceder a él normalmente.</string>
+    <string name="path_detail_missing">Ya no existe (eliminado o movido después del escaneo)</string>
+    <string name="path_detail_unreadable">Existe pero no se puede enumerar (protegido por el sistema)</string>
+    <string name="path_detail_children">existe con %1$d hijos directos</string>
+    <string name="path_detail_mode">Modo eliminar</string>
+    <string name="path_detail_mode_deletable">Se puede eliminar (debe verificar para confirmar)</string>
+    <string name="path_detail_mode_report">Solo informe/índice, esta aplicación no elimina</string>
+    <string name="path_detail_mode_forbidden">Prohibido, no será eliminado bajo ningún concepto.</string>
+    <string name="path_detail_full_path">Ruta completa (se puede seleccionar presionando prolongadamente)</string>
+    <string name="path_detail_copy">copiar ruta</string>
+    <string name="path_detail_copied">Ruta copiada</string>
+    <string name="path_detail_open">Abrir en el administrador de archivos</string>
+    <string name="path_detail_open_failed">El administrador de archivos no se puede abrir directamente; copie la ruta y véala manualmente.</string>
+
+    
+    <string name="deep_dialog_title">Temporalmente no puedo ingresar a la limpieza profunda</string>
+    <string name="deep_dialog_detail">Último enlace: %1$s</string>
+    <string name="deep_dialog_noop_hint">Actualmente, no se realizará ninguna acción de eliminación. Primero puedes ir a la configuración de Shizuku para verificar qué paso está bloqueado.</string>
+    <string name="deep_dialog_go">Ir a la configuración de Shizuku</string>
+    <string name="deep_deny_no_selection">Verifique los elementos que desea limpiar en la página "Se requiere Shizuku" antes de ingresar una confirmación detallada.</string>
+    <string name="deep_deny_service_not_running">El servicio Shizuku no se está ejecutando: simplemente instalar la aplicación no es suficiente, debe hacer clic en "Iniciar servicio" en Shizuku.</string>
+    <string name="deep_deny_need_permission">Esta aplicación aún no ha sido autorizada: haga clic en "Solicitar permiso de Shizuku" en esta página y permítalo.</string>
+    <string name="deep_deny_denied">Autorización de Shizuku denegada: vaya a "Aplicaciones autorizadas" de Shizuku para restaurar esta aplicación y vuelva para actualizarla.</string>
+    <string name="deep_deny_lost">El servicio Deepin ha estado fuera de línea (fallo cerrado): Todas las operaciones de Deepin han sido suspendidas, haga clic en "Rebind" para reanudarlas.</string>
+    <string name="deep_deny_binding">Vinculando el servicio deepin (UserService se está iniciando), espere unos segundos y vuelva a intentarlo.</string>
+    <string name="deep_deny_bind_failed">Falló el enlace del servicio Deepin: se inició la solicitud pero el Servicio de Usuario no estaba conectado.</string>
+
+    
+    <string name="badge_safe">Seguridad</string>
+    <string name="badge_caution">Necesito confirmar</string>
+    <string name="badge_forbidden">Prohibido</string>
+    <string name="badge_report_only">Sólo informe</string>
+    <string name="badge_safe_hint">Liquidación directa con un clic</string>
+    <string name="badge_reason_forbidden">Motivo de la interceptación: prohibición codificada L3, doble verificación de aplicaciones y servicios de usuario</string>
+
+    
+    <string name="consequence_title">¿Qué pasará si lo eliminas?</string>
+    <string name="consequence_recoverable">No recuperable (sin papelera de reciclaje)</string>
+    <string name="consequence_impact">alcance de influencia</string>
+
+    
+    <string name="deep_confirm_title">Confirmación de limpieza profunda</string>
+    <string name="deep_confirm_warning">Los siguientes elementos se perderán permanentemente después de eliminarlos y esta aplicación no tiene papelera de reciclaje.</string>
+    <string name="deep_confirm_checkbox">Ya sé que la eliminación es irreversible.</string>
+    <string name="deep_confirm_proceed">Confirmar y eliminar</string>
+    <string name="deep_confirm_need_check">Primero marque "Sé que la eliminación es irreversible".</string>
+    <string name="deep_confirm_count">%1$d elementos que se eliminarán</string>
+    <string name="deep_confirm_shizuku_lost">Shizuku ha estado desconectado y la operación profunda ha sido abortada (cerrada por error)</string>
+
+    
+    <string name="shizuku_title">Configuración de Shizuku</string>
+    <string name="shizuku_status_label">Estado actual</string>
+    <string name="shizuku_setup_steps_title">Pasos de inicio</string>
+    <string name="shizuku_step1">1. Requisito previo: el servicio Shizuku ya se está ejecutando (instalar la aplicación no es suficiente, el servicio debe iniciarse en Shizuku; la página de diagnóstico que muestra "Servicio no detectado" significa que aún no se ha iniciado)</string>
+    <string name="shizuku_step2">2. Regrese a esta página para solicitar autorización. Después de la autorización, el servicio deepin quedará vinculado automáticamente. No se requiere encuadernación manual.</string>
+    <string name="shizuku_step3">3. Puedes utilizar la limpieza de seguridad básica sin abrir Shizuku; para una limpieza profunda, debe esperar a que el servicio muestre "Listo"</string>
+    <string name="shizuku_flyme">Consejo de Flyme: desactive la "Protección de pagos de Flyme" en las opciones de desarrollador; de lo contrario, la autorización/vinculación puede fallar.</string>
+    <string name="shizuku_adb_restart">Nota: Los servicios iniciados a través de ADB/depuración inalámbrica deben reiniciarse cada vez que se reinicia el teléfono; Después de que se restablezca el servicio, regrese a la página de inicio, actualice y se volverá a conectar automáticamente.</string>
+    <string name="shizuku_bind">Vincular el servicio profundo</string>
+    <string name="shizuku_unbind">Desagregar y destruir</string>
+    <string name="shizuku_request_permission">Solicitar permiso a Shizuku</string>
+    <string name="shizuku_refresh">estado de actualización</string>
+    <string name="shizuku_ready_hint">LISTO: Se puede realizar una limpieza profunda</string>
+    <string name="shizuku_fail_closed">La desconexión abortará inmediatamente todas las operaciones profundas (fallo cerrado)</string>
+    <string name="shizuku_last_bind_title">El último resultado vinculante</string>
+    <string name="shizuku_rebind">reencuadernar</string>
+    <string name="shizuku_diagnose">Enlace de diagnóstico con un clic</string>
+    <string name="shizuku_diagnose_result">Resultados del diagnóstico (se pueden copiar presionando prolongadamente)</string>
+
+    
+    <string name="settings_title">Configuración y lista blanca</string>
+    <string name="settings_theme_title">Combinación de colores general</string>
+    <string name="settings_theme_hint">La tarjeta de color es una vista previa de doble capa "fondo + botón": el color de fondo del círculo exterior y el color principal del círculo interior. Surte efecto inmediatamente con un clic. Solo guarda la máquina local y no afecta la lógica de escaneo y limpieza.</string>
+    <string name="settings_theme_current">Color actual: %1$s</string>
+    <string name="settings_mode_title">modo claro y oscuro</string>
+    <string name="settings_mode_hint">El modo oscuro cambiará todo el fondo de la pantalla y las tarjetas a oscuros en lugar de simplemente cambiar el color del botón; Seguirá el sistema por defecto.</string>
+    <string name="settings_whitelist_title">Rutas que nunca se eliminan (lista blanca)</string>
+    <string name="settings_whitelist_hint">Denegar tiene prioridad sobre permitir: incluso si se cumple la regla, la ruta de la lista blanca no se eliminará</string>
+    <string name="settings_add">añadir</string>
+    <string name="settings_remove">Eliminar</string>
+    <string name="settings_empty">Aún no hay lista blanca</string>
+    <string name="settings_probe_trim">Interruptor de cachés de recorte medidos</string>
+    <string name="settings_probe_trim_desc">Después de encenderlo, pruebe los trim-caches en UserService y registre el resultado original. Si falla, retrocederá automáticamente.</string>
+
+    
+    <string name="clean_result_title">Resultados limpios</string>
+    <string name="clean_result_deleted">Artículos limpios/espacio liberado</string>
+    <string name="clean_result_capacity">Cambios de espacio disponible</string>
+    <string name="clean_result_note">Es posible que los dos no sean iguales: las asignaciones de bloques del sistema de archivos y las escrituras simultáneas por parte de otras aplicaciones afectarán el espacio disponible.</string>
+    <string name="clean_result_stopped">Cancelado (error de eliminación continua/protección fuera de línea)</string>
+    <string name="clean_result_batches">ejecutar lote</string>
+    <string name="clean_result_empty_dirs">su directorio vacío</string>
+    <string name="clean_result_only_empty_dirs">Los directorios limpiados esta vez están todos vacíos y no ocupan espacio de almacenamiento, por lo que se libera 0 B. Esta es una reorganización del directorio, no un error de limpieza.</string>
+    <string name="clean_result_deep_hint">Lo que realmente ocupa espacio es el caché de la aplicación (directorio de datos/Android). De acuerdo con las restricciones del sistema Android, es necesario iniciar el servicio Shizuku antes de poder realizar una limpieza profunda.</string>
+    <string name="clean_result_go_shizuku">Inicia Shizuku para desbloquear la limpieza profunda.</string>
+    <string name="clean_result_failed">elementos fallidos</string>
+    <string name="clean_result_failed_hint">Se omiten los errores de eliminación únicos; solo se abortarán múltiples fallas de ejecución reales consecutivas</string>
+    <string name="clean_result_failed_reason">Razón del fracaso</string>
+    <string name="clean_result_skipped">salto seguro</string>
+    <string name="clean_result_skipped_hint">Los elementos anteriores se abandonaron voluntariamente debido a la política de prevención de eliminación accidental (por ejemplo, los archivos se escribieron después del escaneo). Esto no es un fracaso. Los elementos restantes se limpian como de costumbre.</string>
+    <string name="clean_result_skipped_reason">omitir motivo</string>
+    <string name="clean_result_guard_rejected">Interceptación segura</string>
+    <string name="clean_result_guard_hint">Los elementos anteriores se omiten por la política de seguridad y no afectarán a los elementos restantes para continuar con la limpieza.</string>
+    <string name="clean_result_guard_reason">Motivo de la interceptación</string>
+    <string name="clean_result_done">Finalizar</string>
+    <string name="clean_result_back_home">Volver a la página de inicio</string>
+
+    
+    <string name="about_title">Acerca de y licencias</string>
+    <string name="about_version">Versión</string>
+    <string name="about_license">Licencia de código abierto</string>
+    <string name="about_license_body">Código propio Apache-2.0; Shizuku-API integrada 13.1.5 (MIT, © RikkaW); AndroidX/Kotlin/Componer Apache-2.0. Shizuku Manager es sólo una dependencia de tiempo de ejecución y no se distribuye.</string>
+    <string name="about_privacy">privacidad</string>
+    <string name="about_privacy_body">Sin permisos de INTERNET, sin red, sin anuncios, sin SDK de estadísticas/informes de fallos; los registros de eliminación y los registros de fallos solo se escriben en el directorio privado local y el contenido de los archivos no se registra ni se carga automáticamente. Solo cuando haga clic activamente para copiar o compartir en la página "Diagnóstico de prueba" y seleccione el objetivo usted mismo, se enviará un informe de texto insensibilizado.</string>
+    <string name="about_three_level">Modelo de seguridad de tres niveles</string>
+    <string name="about_three_level_body">L1 compensación directa segura con un solo clic / L2 requiere confirmación artículo por artículo / L3 prohibición codificada; Siempre se informa la descarga de archivos grandes y APK antiguos.</string>
+    <string name="about_nostore">posición</string>
+    <string name="about_nostore_body">Uso personal + descarga de GitHub Release; La lista de Play Store básicamente no es factible y no se promete una instalación a largo plazo.</string>
+
+    
+    <string name="diag_title">Diagnóstico de prueba</string>
+    <string name="diag_entry">Diagnóstico de prueba</string>
+    <string name="diag_generate">Genera informes con un clic</string>
+    <string name="diag_generating">Compilando...</string>
+    <string name="diag_copy">Copiar informe</string>
+    <string name="diag_share">Compartir informe</string>
+    <string name="diag_share_chooser">Enviar informe de diagnóstico</string>
+    <string name="diag_share_subject">Informe de diagnóstico del limpiador de basura de Android</string>
+    <string name="diag_section_report">Informar contenido (insensibilizado)</string>
+    <string name="diag_note_label">Información adicional</string>
+    <string name="diag_note_hint">Pasos de reproducción/resultados esperados/fenómenos reales (se adjuntarán al final del informe)</string>
+    <string name="diag_empty">El informe aún no se ha generado, haga clic en "Generación de informes con un clic" para comenzar</string>
+    <string name="diag_privacy_hint">El informe se ha desensibilizado automáticamente (nombre de archivo oculto, nombre del paquete de la aplicación y detalles de la ruta), incluido el recuento de distribución del escaneo, los motivos de falla de limpieza/salto seguro, el resumen de limpieza más reciente y la conclusión de la medición del sistema de archivos. No contiene ningún camino; sólo puedes elegir el destino después de hacer clic en "Copiar" o "Compartir"; Esta aplicación no se carga automáticamente y no está conectada a Internet. Se crea un archivo temporal de 1 byte y se elimina inmediatamente cuando se genera el informe para probar los permisos de escritura.</string>
+
+    
+    <string name="status_not_installed">Shizuku no está instalado</string>
+    <string name="status_not_running">El servicio no está funcionando</string>
+    <string name="status_need_permission">Se requiere autorización</string>
+    <string name="status_ready">Listo</string>
+    <string name="status_lost">cerrado por falla</string>
+    <string name="status_denied">Permiso denegado</string>
+    <string name="status_porter">Puente alternativo</string>
+
+    
+    <string name="risk_l1">seguridad L1</string>
+    <string name="risk_l2">L2 necesita confirmación</string>
+    <string name="risk_l3">L3 prohibido</string>
+    <string name="mode_direct">Un clic para borrar</string>
+    <string name="mode_confirm">Necesito confirmar</string>
+    <string name="mode_report_only">Sólo informe</string>
+    <string name="mode_forbidden">Prohibido</string>
+</resources>

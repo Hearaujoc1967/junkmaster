@@ -28,7 +28,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class BasicCacheSource(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("共享存储缓存文件（L1 基础）", provider, evaluator) {
+) : FilteringItemSource("Archivos de caché del almacenamiento (L1 básico)", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null

@@ -68,6 +68,25 @@ object AppServices {
         }
     }
 
+    fun startScanService() {
+        try {
+            val c = ctx()
+            androidx.core.content.ContextCompat.startForegroundService(
+                c, android.content.Intent(c, io.github.junkmaster.app.scan.ScanKeepAliveService::class.java)
+            )
+        } catch (t: Throwable) {
+            // Si Android lo impide, el escaneo sigue igual sin servicio.
+        }
+    }
+
+    fun stopScanService() {
+        try {
+            val c = ctx()
+            c.stopService(android.content.Intent(c, io.github.junkmaster.app.scan.ScanKeepAliveService::class.java))
+        } catch (t: Throwable) {
+        }
+    }
+
     private fun ctx(): Context = appContext
         ?: throw IllegalStateException("AppServices 未初始化，请先在主 Activity 调用 init()")
 

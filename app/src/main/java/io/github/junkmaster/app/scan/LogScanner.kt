@@ -8,7 +8,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class LogScanner(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("崩溃 / ANR / 系统日志", provider, evaluator) {
+) : FilteringItemSource("Registros de fallos / ANR / sistema", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null

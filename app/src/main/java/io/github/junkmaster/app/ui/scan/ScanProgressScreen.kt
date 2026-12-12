@@ -16,6 +16,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import io.github.junkmaster.app.R
+import io.github.junkmaster.app.scan.ScanActivity
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.delay
+import io.github.junkmaster.app.ui.components.ArcSpinner
 import io.github.junkmaster.app.ui.components.ScreenFrame
 import io.github.junkmaster.app.ui.nav.Routes
 
@@ -24,8 +29,15 @@ fun ScanProgressScreen(navController: NavController) {
     val vm: ScanProgressViewModel = viewModel()
     val progress = vm.progress.collectAsState().value
     val done = vm.done.collectAsState().value
+    val visited = remember { mutableStateOf(0L) }
 
-    LaunchedEffect(Unit) { vm.start() }
+    LaunchedEffect(Unit) {
+        vm.start()
+        while (true) {
+            visited.value = ScanActivity.visited
+            delay(250)
+        }
+    }
     LaunchedEffect(done) {
         if (done) {
             navController.navigate(Routes.SCAN_RESULT) {
@@ -41,7 +53,7 @@ fun ScanProgressScreen(navController: NavController) {
         )
         Spacer(Modifier.height(8.dp))
         if (!done) {
-            CircularProgressIndicator()
+            ArcSpinner()
         } else {
             Text(stringResource(R.string.scan_progress_go_result))
         }
@@ -56,6 +68,10 @@ fun ScanProgressScreen(navController: NavController) {
         Text(
             text = progress.percent.toString() + "%",
             style = MaterialTheme.typography.headlineSmall
+        )
+        Text(
+            text = "Archivos recorridos: " + visited.value,
+            style = MaterialTheme.typography.bodyMedium
         )
         Button(
             onClick = { vm.cancel() },

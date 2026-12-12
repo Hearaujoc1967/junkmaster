@@ -5,8 +5,8 @@ import androidx.compose.ui.graphics.Color
 /**
  * 一套完整的、同色系同明暗倾向的色板（第七轮反馈第 1 条）。
  *
- * 老板原话：「目前的主题色是按键色，我说的是整体界面主题色，如深色背景青瓷色按键配色这种搭配」。
- * 所以每套配色不再是「只换 primary」，而是给出**浅色 / 深色两份完整色板**：
+ * 老板原话：「目前的主题色是按键色，我说的是整体界面主题色，如Oscuro背景Celadón色按键配色这种搭配」。
+ * 所以每套配色不再是「只换 primary」，而是给出**Claro / Oscuro两份完整色板**：
  * 背景、卡片、卡片内底色、正文、次要文字、描边全部由配色派生，整屏观感统一。
  *
  * 设计约束：
@@ -31,7 +31,7 @@ data class PaletteTone(
 )
 
 /**
- * 可手动切换的配色方案。每套都自带浅色与深色两份色板，
+ * 可手动切换的配色方案。每套都自带Claro与Oscuro两份色板，
  * 由 [ThemeMode] 决定当前用哪一份。
  */
 enum class ThemePalette(
@@ -42,7 +42,7 @@ enum class ThemePalette(
 ) {
     OCEAN(
         id = "ocean",
-        label = "海天蓝",
+        label = "Azul Cielo",
         light = PaletteTone(
             primary = Color(0xFF1565C0),
             onPrimary = Color(0xFFFFFFFF),
@@ -76,7 +76,7 @@ enum class ThemePalette(
     ),
     CELADON(
         id = "celadon",
-        label = "青瓷",
+        label = "Celadón",
         light = PaletteTone(
             primary = Color(0xFF3E6E68),
             onPrimary = Color(0xFFFFFFFF),
@@ -110,7 +110,7 @@ enum class ThemePalette(
     ),
     ROUGE(
         id = "rouge",
-        label = "胭脂",
+        label = "Carmesí",
         light = PaletteTone(
             primary = Color(0xFFA1374A),
             onPrimary = Color(0xFFFFFFFF),
@@ -144,7 +144,7 @@ enum class ThemePalette(
     ),
     MOUNTAIN(
         id = "mountain",
-        label = "黛山",
+        label = "Gris Montaña",
         light = PaletteTone(
             primary = Color(0xFF3C4A5E),
             onPrimary = Color(0xFFFFFFFF),
@@ -178,7 +178,7 @@ enum class ThemePalette(
     ),
     GILT(
         id = "gilt",
-        label = "鎏金",
+        label = "Dorado",
         light = PaletteTone(
             primary = Color(0xFF8E6512),
             onPrimary = Color(0xFFFFFFFF),
@@ -212,7 +212,7 @@ enum class ThemePalette(
     ),
     SAKURA(
         id = "sakura",
-        label = "樱粉",
+        label = "Cerezo粉",
         light = PaletteTone(
             primary = Color(0xFFA85273),
             onPrimary = Color(0xFFFFFFFF),
@@ -253,7 +253,7 @@ enum class ThemePalette(
      */
     fun tone(isDark: Boolean): PaletteTone = if (isDark) dark else light
 
-    /** 设置页色卡预览用的按键色（固定取浅色主色，深浅两态都用它做主色块）。 */
+    /** 设置页色卡预览用的按键色（固定取Claro主色，深浅两态都用它做主色块）。 */
     val swatch: Color get() = light.primary
 
     companion object {
@@ -266,13 +266,13 @@ enum class ThemePalette(
 }
 
 /**
- * 浅色 / 深色 / 跟随系统（第七轮反馈第 1 条）。
- * 默认跟随系统：整屏底色与系统一致，不会出现「系统深色、应用惨白」的割裂。
+ * Claro / Oscuro / Sistema（第七轮反馈第 1 条）。
+ * 默认Sistema：整屏底色与系统一致，不会出现「系统Oscuro、应用惨白」的割裂。
  */
 enum class ThemeMode(val id: String, val label: String) {
-    AUTO("auto", "跟随系统"),
-    LIGHT("light", "浅色"),
-    DARK("dark", "深色");
+    AUTO("auto", "Sistema"),
+    LIGHT("light", "Claro"),
+    DARK("dark", "Oscuro");
 
     companion object {
         val DEFAULT: ThemeMode = AUTO

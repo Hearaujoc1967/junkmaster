@@ -100,6 +100,7 @@ class ScanResultViewModel : ViewModel() {
 
             if (report != null) {
                 AppSession.cleanReport = report
+                io.github.junkmaster.app.scan.ResultStore.remove(if (_hint.value == "need_shizuku") local else l1, report)
                 // 落盘无路径摘要，诊断页可自证「为什么是 0 删除」
                 AppServices.writeLastClean(report)
                 _done.value = true

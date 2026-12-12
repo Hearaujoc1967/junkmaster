@@ -8,7 +8,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class ThumbnailScanner(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("缩略图（L1）", provider, evaluator) {
+) : FilteringItemSource("Miniaturas (L1)", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null

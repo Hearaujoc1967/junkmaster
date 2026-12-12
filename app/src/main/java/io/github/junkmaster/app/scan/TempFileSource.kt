@@ -8,7 +8,7 @@ import io.github.junkmaster.app.rule.RuleEvaluator
 class TempFileSource(
     provider: EntriesProvider,
     evaluator: RuleEvaluator = RuleEvaluator()
-) : FilteringItemSource("临时文件（L1 基础）", provider, evaluator) {
+) : FilteringItemSource("Archivos temporales (L1 básico)", provider, evaluator) {
 
     override fun map(entry: FileEntry): ScanItem? {
         if (entry.isDirectory) return null
