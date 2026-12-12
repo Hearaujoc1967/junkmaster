@@ -34,7 +34,7 @@ class RuleEvaluatorTest {
         assertEquals(DeleteMode.REPORT_ONLY, item.deleteMode)
         assertFalse(item.checked)
         assertFalse(item.isSafe)
-        assertTrue(item.reason.contains("仅报告"))
+        assertTrue(item.reason.contains("Solo informe"))
     }
 
     @Test

@@ -49,9 +49,9 @@ class RuleEvaluator(
         }
         val category = if (forbidden) ScanCategory.L3_PROTECTED else rule.category
         val resolvedReason = when {
-            forbidden -> if (reason.isBlank()) "L3 硬编码禁止（App 与 UserService 双重校验）" else reason
-            privilegedUnavailable -> "深度项需 Shizuku 授权，当前未就绪：仅报告不删除"
-            mode == DeleteMode.REPORT_ONLY -> "仅报告，本 App 不自动删除"
+            forbidden -> if (reason.isBlank()) "L3 prohibido por código (doble verificación en App y UserService)" else reason
+            privilegedUnavailable -> "Elemento profundo: requiere Shizuku, que no está listo; solo se informa, no se borra"
+            mode == DeleteMode.REPORT_ONLY -> "Solo informe: esta app no lo borra automáticamente"
             else -> reason
         }
         return ScanItem(

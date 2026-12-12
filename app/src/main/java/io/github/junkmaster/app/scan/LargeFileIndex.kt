@@ -86,9 +86,9 @@ object LargeFileIndex {
             lastModifiedMs = entry.lastModifiedMs,
             isSafe = false,
             reason = if (forbidden) {
-                "受保护目录（相册 / 视频 / OBB 等）：仅索引，永不删除"
+                "Carpeta protegida (fotos / videos / OBB, etc.): solo se indexa, nunca se borra"
             } else {
-                "仅索引，不自动删除；已 $days 天未改动"
+                "Solo se indexa, no se borra solo; sin cambios hace $days días"
             },
             checked = false,
             requiresShizuku = false

@@ -11,19 +11,19 @@ class ShizukuBridge(private val service: ICleanerUserService) : IPrivilegedBridg
         }
 
     override fun probe(): ShellResult =
-        call(ShellResult(false, "binder 不可用")) { service.probe() }
+        call(ShellResult(false, "binder no disponible")) { service.probe() }
 
     override fun listCandidates(filterJson: String): List<String> =
         call(emptyList()) { service.listCandidates(filterJson) }
 
     override fun deletePaths(paths: List<String>): ShellResult =
-        call(ShellResult(false, "binder 不可用")) { service.deletePaths(paths) }
+        call(ShellResult(false, "binder no disponible")) { service.deletePaths(paths) }
 
     override fun trimCaches(desiredBytes: Long): TrimResult =
-        call(TrimResult(false, "binder 不可用", 0L, "unavailable")) { service.trimCaches(desiredBytes) }
+        call(TrimResult(false, "binder no disponible", 0L, "unavailable")) { service.trimCaches(desiredBytes) }
 
     override fun clearCacheViaBinder(packageName: String): ShellResult =
-        call(ShellResult(false, "binder 不可用")) { service.clearCacheViaBinder(packageName) }
+        call(ShellResult(false, "binder no disponible")) { service.clearCacheViaBinder(packageName) }
 
     override fun queryCacheBytes(packageName: String): Long =
         call(0L) { service.queryCacheBytes(packageName) }

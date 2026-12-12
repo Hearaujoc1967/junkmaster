@@ -73,7 +73,7 @@ class BindTraceTest {
 
     @Test
     fun renderOnEmptyShowsPlaceholder() {
-        assertTrue(BindTrace.render().contains("无绑定记录"))
+        assertTrue(BindTrace.render().contains("sin registros de vinculación"))
     }
 
     @Test

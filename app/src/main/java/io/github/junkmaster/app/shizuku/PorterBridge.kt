@@ -9,18 +9,18 @@ class PorterBridge : IPrivilegedBridge {
     override val isAlive: Boolean = false
 
     override fun probe(): ShellResult =
-        ShellResult(false, "PorterBridge 为接口隔离备选，未接入")
+        ShellResult(false, "PorterBridge es una alternativa aislada, no está conectada")
 
     override fun listCandidates(filterJson: String): List<String> = emptyList()
 
     override fun deletePaths(paths: List<String>): ShellResult =
-        ShellResult(false, "PorterBridge 不执行删除")
+        ShellResult(false, "PorterBridge no borra")
 
     override fun trimCaches(desiredBytes: Long): TrimResult =
         TrimResult(false, "", 0L, "unavailable")
 
     override fun clearCacheViaBinder(packageName: String): ShellResult =
-        ShellResult(false, "PorterBridge 不支持隐藏 API")
+        ShellResult(false, "PorterBridge no admite API ocultas")
 
     override fun queryCacheBytes(packageName: String): Long = 0L
 

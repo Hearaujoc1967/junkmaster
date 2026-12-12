@@ -81,7 +81,7 @@ object DeepGate {
             }
             ShizukuStatus.PORTER -> DeepGateResult.deny(
                 DeepDenyReason.BIND_FAILED,
-                "当前使用备选桥接，深度清理不可用"
+                "Se está usando el puente alternativo: limpieza profunda no disponible"
             )
         }
     }

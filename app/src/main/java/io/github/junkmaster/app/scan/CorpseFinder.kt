@@ -31,7 +31,7 @@ class CorpseFinder(
                     entry.sizeBytes,
                     entry.lastModifiedMs,
                     ScanCategory.CORPSE,
-                    "包未安装 + 超过 30 天 + 已知残留名（删除前重查）"
+                    "App no instalada + más de 30 días + nombre de residuo conocido (se revisa antes de borrar)"
                 )
             )
         }

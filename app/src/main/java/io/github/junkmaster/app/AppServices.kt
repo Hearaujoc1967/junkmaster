@@ -88,7 +88,7 @@ object AppServices {
     }
 
     private fun ctx(): Context = appContext
-        ?: throw IllegalStateException("AppServices 未初始化，请先在主 Activity 调用 init()")
+        ?: throw IllegalStateException("AppServices no inicializado: llame primero a init() en la Activity principal")
 
     /** 诊断页等需要的 Application Context（不持有 Activity，避免泄漏）。 */
     fun applicationContext(): Context = ctx()

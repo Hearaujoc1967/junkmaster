@@ -67,7 +67,7 @@ object BindTrace {
      */
     fun render(limit: Int = MAX_ENTRIES): String {
         val list = snapshot().takeLast(limit.coerceAtLeast(1))
-        if (list.isEmpty()) return "（无绑定记录）"
+        if (list.isEmpty()) return "(sin registros de vinculación)"
         val base = list.first().ts
         return list.joinToString("\n") { e ->
             val mark = if (e.ok) "OK  " else "FAIL"
@@ -78,8 +78,8 @@ object BindTrace {
 
     /** 一句话摘要，供 UI 直接展示。 */
     fun summary(): String {
-        val fail = lastFailure() ?: return "绑定链路最近一次记录全部成功"
-        return "最近一次失败：" + fail.step + "（" + (fail.detail.ifBlank { "无更多信息" }) + "）"
+        val fail = lastFailure() ?: return "El último registro de vinculación fue exitoso"
+        return "Último fallo: " + fail.step + " (" + (fail.detail.ifBlank { "sin más información" }) + ")"
     }
 }
 
@@ -92,7 +92,7 @@ data class BindResult(
     val reason: String
 ) {
     companion object {
-        fun ok(reason: String = "已发起绑定"): BindResult = BindResult(true, reason)
+        fun ok(reason: String = "Vinculación iniciada"): BindResult = BindResult(true, reason)
         fun fail(reason: String): BindResult = BindResult(false, reason)
     }
 }
